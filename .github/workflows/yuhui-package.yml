@@ -60,11 +60,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dotnet nuget push "yuhui.${TAG#v}.nupkg" \
-            --source "https://nuget.pkg.github.com/XneoZero/index.json" \
-            --api-key "$GH_TOKEN" --skip-duplicate
-          gh api /users/XneoZero/packages/nuget/yuhui \
-            --jq '{name,visibility,repo:.repository.full_name}' > package.json
-          jq -e '.visibility == "private" and .repo == "XneoZero/yuhui"' package.json
-          gh api /users/XneoZero/packages/nuget/yuhui/versions \
-            | jq -e --arg v "${TAG#v}" 'any(.[]; .name == $v)'
+          dotnet nuget add source "https://nuget.pkg.github.com/XneoZero/index.json" --name yuhui
+          export NuGetPackageSourceCredentials_yuhui="Username=$GITHUB_ACTOR;Password=$GH_TOKEN;ValidAuthenticationTypes=Basic"
+          dotnet nuget push "yuhui.${TAG#v}.nupkg" --source yuhui --api-key "$GH_TOKEN" --skip-duplicate
+      - name: Check private visibility, repository and version
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint=/users/XneoZero/packages/nuget/yuhui
+          for attempt in {1..6}; do
+            if gh api "$endpoint" --jq '{name,visibility,repo:.repository.full_name}' > package.json; then
+              jq -e '.visibility == "private" and .repo == "XneoZero/yuhui"' package.json
+              if gh api "$endpoint/versions" | jq -e --arg v "${TAG#v}" 'any(.[]; .name == $v)'; then
+                cat package.json
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          exit 1
