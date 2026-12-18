@@ -16,7 +16,7 @@ public static partial class CampusBuilder
     const string HySource = "Library/HongyiImport/Hongyi";
     const string HongyiPrefab = HyRoot + "/弘毅楼.prefab";
     const string HyCampus = "玉林市育辉高级中学";
-    static readonly string[] HyRelated = { "Library", "Access", "Walkways", "Site", "Gardens" };
+    static readonly string[] HyRelated = { "Library", "Access", "Site" };
     static readonly string[] HyLevels = { "场地", "首层", "二层", "三层", "四层", "五层", "屋顶", "主体" };
 
     static string RelatedLabel(string key) => key == "Access" ? "思源食堂 · 西侧楼梯" : Names[key].label;
@@ -146,7 +146,7 @@ public static partial class CampusBuilder
         if (lobby) Object.DestroyImmediate(lobby.gameObject);
         var study = scene.GetRootGameObjects().FirstOrDefault(o => o.name == "室内补光")?.transform.Find("心理教室");
         if (study) study.position = new Vector3(14.88f, 14.1f, 115.625f);
-        if (File.Exists(AcademyPath("Boya")) && File.Exists(AcademyPath("Chengyi"))) ConnectAcademies(scene);
+        if (HasAcademies) ConnectAcademies(scene);
         EditorSceneManager.MarkSceneDirty(scene);
     }
 

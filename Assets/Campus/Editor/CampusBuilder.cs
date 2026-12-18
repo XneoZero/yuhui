@@ -212,6 +212,24 @@ public static partial class CampusBuilder
         return go;
     }
 
+    // Follow the same import chain as ConnectHongyi. A partial project can
+    // still fall back to the base model for any stage that is not installed.
+    static HashSet<string> ReplacedParts()
+    {
+        var keys = new HashSet<string>();
+        if (!File.Exists(HongyiPrefab)) return keys;
+        keys.UnionWith(HyRelated);
+        keys.Add("Hongyi");
+        keys.Add("Lobby");
+        if (!HasAcademies) return keys;
+        keys.UnionWith(AcademyKeys);
+        if (!HasDistricts) return keys;
+        keys.UnionWith(DistrictSupport);
+        keys.UnionWith(DistrictMerged);
+        keys.Add("Xingjian");
+        return keys;
+    }
+
     static void LightingAndPlayer()
     {
         var sun = UnityEngine.Object.FindAnyObjectByType<Light>();
@@ -310,11 +328,20 @@ public static partial class CampusBuilder
         var models = ReadGeometry(layout, materials);
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/SampleScene.unity", OpenSceneMode.Single);
         var root = new GameObject("玉林市育辉高级中学");
+        var replaced = ReplacedParts();
         foreach (var group in layout.parts.GroupBy(p => Names[p.key].group).OrderBy(g => g.Key))
         {
             var section = new GameObject(group.Key);
             section.transform.SetParent(root.transform, false);
-            foreach (var p in group) PlacePart(section.transform, p, models[p.key]);
+            foreach (var p in group)
+            {
+                // Keep the name and sibling index for the replacement pass,
+                // without writing a mesh that would be discarded immediately.
+                if (replaced.Contains(p.key))
+                    new GameObject(Names[p.key].label).transform.SetParent(section.transform, false);
+                else
+                    PlacePart(section.transform, p, models[p.key]);
+            }
         }
         LightingAndPlayer();
         if (File.Exists(HongyiPrefab)) ConnectHongyi(scene);

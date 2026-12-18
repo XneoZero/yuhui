@@ -22,9 +22,14 @@ for (const name of ["Boya", "Chengyi", "Context"]) {
 page = page.replace("__APP__", () => "/* "+license+" */\n"+app.replace(/<\/script/gi, "<\\/script"))
 fs.mkdirSync(path.dirname(output), {recursive: true})
 fs.writeFileSync(output, page)
-// 直接进入首层百叶窗，文件名区别于已经打开的旧页面，内嵌同一套最新模型。
+// 保留旧入口。复用整栋页面中的模型，原有书签中的视角优先。
 const review = path.join(path.dirname(output),"双书院·首层窗户版.html")
-const focused = page.replace('<html lang="zh-CN">','<html lang="zh-CN" data-start="#Boya/north/louver">')
-if (focused===page) throw new Error("未找到预览起始标签")
-fs.writeFileSync(review, focused)
+fs.writeFileSync(review, `<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>双书院 · 首层窗户</title>
+<a href="双书院.html#Boya/north/louver">查看博雅书院首层北翼窗户</a>
+<script>location.replace("双书院.html" + (location.hash || "#Boya/north/louver"))</script>
+</html>
+`)
 console.log(output, (Buffer.byteLength(page)/1e6).toFixed(2), "MB")

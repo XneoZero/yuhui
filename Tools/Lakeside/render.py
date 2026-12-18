@@ -1,4 +1,4 @@
-"""Blender 5.3 后台导出独立单体、组合模型和预览。"""
+"""Blender 5.3 后台导出组合模型和预览。使用 --extras 另存单体 GLB 和组合 FBX。"""
 from array import array
 from math import pi, radians
 from pathlib import Path
@@ -180,7 +180,7 @@ def build(sc,mats):
     return roots
 
 
-def export(roots):
+def export(roots, *, extras=False):
     def gltf(file):
         result=bpy.ops.export_scene.gltf(filepath=str(DEST/(file+'.glb')),export_format='GLB',
            use_selection=True,export_yup=True,export_extras=True,export_animations=False,
@@ -188,6 +188,9 @@ def export(roots):
         assert 'FINISHED' in result
     bpy.ops.object.select_all(action='SELECT')
     gltf('Lakeside')
+    if not extras:
+        bpy.ops.object.select_all(action='DESELECT')
+        return
     # Unity 默认 FBX 导入会把 Blender 的东、北映至 -X、-Z。
     # 仅 FBX 预转半圈，与校园坐标一致，编辑源文件与 GLB 保持原朝向。
     transforms={root:root.matrix_world.copy() for root in roots.values()}
@@ -291,7 +294,9 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--render',nargs='*',choices=[v[0] for v in VIEWS])
     parser.add_argument('--draft',action='store_true')
-    parser.add_argument('--preview-only',action='store_true')
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument('--preview-only',action='store_true')
+    modes.add_argument('--extras',action='store_true',help='额外导出四个单体 GLB 和组合 FBX')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
     DEST.mkdir(parents=True,exist_ok=True)
     OUT.mkdir(parents=True,exist_ok=True)
@@ -302,7 +307,7 @@ def main():
     mats={k:finish(k,v) for k,v in PALETTE.items()}
     roots=build(sc,mats)
     if not args.preview_only:
-        export(roots)
+        export(roots,extras=args.extras)
     surface_detail(mats)
     studio(sc)
     cameras(sc)

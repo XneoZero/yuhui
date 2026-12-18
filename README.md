@@ -19,7 +19,7 @@
 
 ![Unity 校园 0.2.0](Preview/Unity/Campus020.jpg)
 
-## 校园漫游 0.3.0
+## 校园漫游 0.3.1
 
 **走近门口，用视野中心对准门扇或门洞，按 E 或单击鼠标左键。** 第一次点击窗口会锁定鼠标。交互距离为 3.4 米，可从两面操作，开关途中再次操作可反向。若门扇暂停，请后退让出空间。Tab 俯视和 Esc 释放鼠标时不触发开关。
 
@@ -132,18 +132,34 @@ F6 到共用玻璃厅，F7 到[蕙兰内院](Preview/Unity/LakeCourt.jpg)，F8 �
 **Windows x64**
 
 ```sh
-unity build . --target StandaloneWindows64 --output Builds/Release/Windows/yuhui.exe
-python Tools/Release/package.py Builds/Release/Windows Builds/Release/yuhui-0.3.0-Windows-x64.zip
+unity build . --target StandaloneWindows64 --output Builds/Release-0.3.1/Windows/yuhui.exe
+python Tools/Release/package.py Builds/Release-0.3.1/Windows Builds/Release-0.3.1/yuhui-0.3.1-Windows-x64.zip
 ```
 
 **macOS 通用版**
 
 ```sh
-unity build . --target StandaloneOSX --execute-method YuhuiRelease.BuildMacUniversal --output Builds/Release/macOS-Universal/yuhui.app
-python Tools/Release/package.py Builds/Release/macOS-Universal/yuhui.app Builds/Release/yuhui-0.3.0-macOS-Universal.zip
+unity build . --target StandaloneOSX --execute-method YuhuiRelease.BuildMacUniversal --output Builds/Release-0.3.1/macOS-Universal/yuhui.app
+python Tools/Release/package.py Builds/Release-0.3.1/macOS-Universal/yuhui.app Builds/Release-0.3.1/yuhui-0.3.1-macOS-Universal.zip
 ```
 
 [Mac 构建脚本](Assets/Campus/Editor/YuhuiRelease.cs)同时构建 Intel 和 Apple Silicon 架构，完成后恢复编辑器原先的架构和 Xcode 设置。[打包脚本](Tools/Release/package.py)保留 Mac 可执行权限，排除调试文件和构建日志，并校验 ZIP 内容。发布前请在空的输出目录中构建。
+
+### GitHub Packages
+
+私有 NuGet 包 `yuhui` 的 `tools/` 目录包含两份桌面 ZIP 和校验文件，使用方法见[软件包说明](Tools/Release/NuGet/README.md)。只运行游戏时，从 [Releases](https://github.com/XneoZero/yuhui/releases/latest) 下载对应系统的 ZIP 即可。
+
+构建完两个平台后，在仓库根目录用 PowerShell 7 和 NuGet CLI 执行以下命令。
+
+```powershell
+$release = "Builds/Release-0.3.1"
+Get-ChildItem "$release/*.zip" | Sort-Object Name | ForEach-Object {
+    "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+} | Set-Content "$release/SHA256SUMS.txt" -Encoding ascii
+nuget pack Tools/Release/NuGet/yuhui.nuspec -BasePath . -Properties "version=0.3.1;release=$release" -OutputDirectory $release
+```
+
+将两个 ZIP、`SHA256SUMS.txt` 和 `yuhui.0.3.1.nupkg` 一起上传到对应版本的 Release 草稿。发布后，[GitHub Actions](.github/workflows/yuhui-package.yml) 会核对包内文件与 Release 下载文件的 SHA-256，发布到 GitHub Packages 并检查软件包的私有权限。更新版本时，请同步修改 Unity 的版本号、文件名和 Release 标签。
 
 ## 在 Unity 中修改
 
@@ -164,6 +180,8 @@ python Tools/Release/package.py Builds/Release/macOS-Universal/yuhui.app Builds/
 3. [导入器](Assets/Campus/Editor/DistrictModels.cs) 读取本项目静态 GLB 的平移、法线、颜色和材质分组。请保持现有导出布局。Unity 中缩短了北岸栏杆，让出两侧梯口。已保存的场景可直接运行，无需 Python 或 Blender。
 
 ### 按参数重建
+
+全校重建时，已有预制体的楼栋使用新版模型，公共连廊和庭院绿化统一使用 [Districts](Assets/Campus/Districts) 下的预制体。基础网格目录中保留的行知书院、思源食堂、贤竹雅苑和馨桂雅苑是生成门洞的原始网格。门洞文件名对应原始网格的 GUID，更新交互门时会用到这些网格及其 `.meta` 文件。
 
 日常编辑无需运行以下命令。**重建会覆盖主场景和生成网格。** 先保存版本并备份手工修改的网格及 Blender 文件，仅复制场景仍会共享网格。
 

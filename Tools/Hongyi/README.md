@@ -56,7 +56,7 @@ Blender 按集合和构件编辑。选中后按小键盘句点聚焦，按小键
 
 进入 Play 后点击 Game 窗口锁定鼠标。G 到中厅，F2 到校徽后廊，F3 至 F5 到各层南廊，P 到三楼心理教室。菜单「育辉校园 → 定位到弘毅楼」让 Scene 视图聚焦该楼。
 
-Unity 直接使用项目中的原生网格、材质和预制体。重新生成时从工程根目录运行 `python Tools/Hongyi/unity_export.py`，再在 Unity 选择「育辉校园 → 更新弘毅楼与接桥」。导入器读取 Library/HongyiImport 内的临时数据，更新楼体及关联的图书馆、连廊、剩余食堂梯、铺装和庭院绿化。此操作会重写生成的预制体和网格，手工修改请先另存。全校重建会沿用这些预制体。直接手改 .blend 不会自动同步到 Unity。
+Unity 直接使用项目中的原生网格、材质和预制体。重新生成时从工程根目录运行 `python Tools/Hongyi/unity_export.py`，再在 Unity 选择「育辉校园 → 更新弘毅楼与接桥」。导入器读取 Library/HongyiImport 内的临时数据，更新楼体、图书馆、食堂西梯和铺装。全校连廊和庭院绿化统一由 [Districts](../../Assets/Campus/Districts) 提供，更新方法见[主项目说明](../../README.md#更新体艺馆和湖区)。此操作会重写生成的预制体和网格，手工修改请先另存。全校重建会沿用这些预制体。直接手改 .blend 不会自动同步到 Unity。
 
 ## 重建单体预览
 

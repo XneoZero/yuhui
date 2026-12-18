@@ -8,12 +8,14 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-// Only the two academies and their shared walkways / garden layer are replaced.
+// DistrictBuilder owns the shared walkways and gardens.
 // Individual meshes, materials and colliders stay editable in the two saved prefabs.
 public static partial class CampusBuilder
 {
     const string AcRoot = "Assets/Campus/Academies";
     const string AcInput = "Library/AcademiesImport/Yuhui";
+    static readonly string[] AcademyKeys = { "Boya", "Chengyi" };
+    static bool HasAcademies => AcademyKeys.All(key => File.Exists(AcademyPath(key)));
 
     static Material AcademyMaterial(Swatch swatch)
     {
@@ -78,14 +80,13 @@ public static partial class CampusBuilder
             throw new FileNotFoundException("请在工程根目录运行 python Tools/Academies/unity_export.py");
         var map = JsonUtility.FromJson<Layout>(File.ReadAllText(AcInput + ".json"));
         Directory.CreateDirectory(AcRoot + "/材质");
-        Directory.CreateDirectory(AcRoot + "/配套");
-        foreach (var key in new[]{"Boya","Chengyi"})
+        foreach (var key in AcademyKeys)
             foreach (var p in map.parts.Where(p => p.key.StartsWith(key) && !string.IsNullOrEmpty(p.floor)))
                 Directory.CreateDirectory($"{AcRoot}/{Names[key].label}/{p.floor}");
         AssetDatabase.Refresh();
         var materials = map.palette.ToDictionary(s => s.key, AcademyMaterial);
         var meshes = ReadGeometry(map, materials, AcInput);
-        foreach (string key in new[]{"Boya","Chengyi"})
+        foreach (string key in AcademyKeys)
         {
             var root = new GameObject(Names[key].label);
             root.transform.position = key == "Boya" ? new Vector3(90.75f,0,129) : new Vector3(-84.5f,0,132.5f);
@@ -130,25 +131,18 @@ public static partial class CampusBuilder
             }
             finally { Object.DestroyImmediate(root); }
         }
-        foreach (var key in new[]{"Walkways","Gardens"})
-        {
-            var data = map.parts.Single(p=>p.key == key);
-            var root = PlacePart(null,data,meshes[key],AcRoot + "/配套");
-            try { SaveAcademyAsset(root,key); }
-            finally { Object.DestroyImmediate(root); }
-        }
         AssetDatabase.SaveAssets();
     }
 
     static void ConnectAcademies(Scene scene)
     {
         var campus = scene.GetRootGameObjects().Single(o=>o.name=="玉林市育辉高级中学").transform;
-        var jobs = new[]{"Boya","Chengyi","Walkways","Gardens"}.Select(key =>
+        var jobs = AcademyKeys.Select(key =>
         {
             var entry = Names[key];
             var old = campus.Find(entry.group + "/" + entry.label);
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AcademyPath(key));
-            if (!old || !prefab) throw new InvalidDataException("书院或配套资产缺失 " + entry.label);
+            if (!old || !prefab) throw new InvalidDataException("书院资产缺失 " + entry.label);
             return (old,prefab);
         }).ToArray();
         foreach (var (old,prefab) in jobs)
@@ -159,7 +153,7 @@ public static partial class CampusBuilder
             go.transform.SetSiblingIndex(old.GetSiblingIndex());
             Object.DestroyImmediate(old.gameObject);
         }
-        if (File.Exists(DistrictPath(Gym))) ConnectDistricts(scene);
+        if (HasDistricts) ConnectDistricts(scene);
         EditorSceneManager.MarkSceneDirty(scene);
     }
 

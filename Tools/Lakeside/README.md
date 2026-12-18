@@ -13,11 +13,9 @@
 | 内容 | 文件 |
 | --- | --- |
 | 可编辑的四组网格、展示灯光和十个相机 | [Lakeside.blend](../../SourceArt/Lakeside/Lakeside.blend) |
-| 组合模型 | [GLB](../../SourceArt/Lakeside/Lakeside.glb) · [Unity 用 FBX](../../SourceArt/Lakeside/Lakeside.fbx) |
-| 西侧六层宿舍与内院 | [蕙兰雅苑](../../SourceArt/Lakeside/Huilan.glb) |
-| 东侧六层宿舍与内院 | [劲松雅苑](../../SourceArt/Lakeside/Jinsong.glb) |
-| 玻璃门、高窗、挑檐和厅内导向 | [共用玻璃厅](../../SourceArt/Lakeside/Entrance.glb) |
-| 水面、拱桥、叠石、绿化、台阶和环湖回廊 | [育心湖](../../SourceArt/Lakeside/YuxinLake.glb) |
+| Unity 和离线查看页使用的组合模型 | [Lakeside.glb](../../SourceArt/Lakeside/Lakeside.glb) |
+
+组合模型包含蕙兰雅苑、劲松雅苑、共用玻璃厅和育心湖。若需单体 GLB 或组合 FBX，可按下方说明加 `--extras` 另行导出。
 
 各单体保留同一坐标原点，合并时都放在原点即可。原点是玻璃厅南向门口地面中心，单位为米。Blender 坐标为 X 东、Y 北、Z 上，时间轴第 1 至 10 帧对应不同视角。FBX 已按本项目 Unity 默认导入方向校正为 X 东、Z 北、Y 上。GLB 与 FBX 保留基础材质，细水纹、石材凹凸和展示灯光保留在 Blender 中。
 
@@ -41,5 +39,7 @@ $env:NODE_PATH = Join-Path $deps 'node_modules'
 python Tools/Lakeside/plan.py
 node Tools/Lakeside/pack.cjs
 ```
+
+如需额外格式，将上面的 Blender 命令末尾的 `--render` 换成 `--extras`。此操作会更新组合 GLB 和 Blender 文件，并在 `SourceArt/Lakeside` 下另存 `Huilan.glb`、`Jinsong.glb`、`Entrance.glb`、`YuxinLake.glb` 和 `Lakeside.fbx`。这五个文件仅在本地生成。
 
 只出单张预览时，在 Blender 命令最后用 `--preview-only --render foyer` 替代 `--render`。相机列表在 [render.py](render.py) 中。修改入口时同步核对 [入口几何](entrance.py)、[宿舍穿堂](residences.py)、[平面图](plan.py)和[漫游路径](viewer.js)。

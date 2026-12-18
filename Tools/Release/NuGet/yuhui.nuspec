@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>yuhui</id>
+    <version>$version$</version>
+    <authors>XneoZero</authors>
+    <title>yuhui · 玉林市育辉高级中学校园漫游</title>
+    <description>校园漫游桌面应用，含 Windows x64 和 macOS 通用版压缩包以及 SHA-256 校验文件。请手动解压对应平台的 ZIP 运行。</description>
+    <projectUrl>https://github.com/XneoZero/yuhui</projectUrl>
+    <repository type="git" url="https://github.com/XneoZero/yuhui" />
+    <readme>README.md</readme>
+  </metadata>
+  <files>
+    <file src="Tools/Release/NuGet/README.md" target="" />
+    <file src="$release$/yuhui-$version$-Windows-x64.zip" target="tools" />
+    <file src="$release$/yuhui-$version$-macOS-Universal.zip" target="tools" />
+    <file src="$release$/SHA256SUMS.txt" target="tools" />
+  </files>
+</package>

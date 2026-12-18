@@ -34,3 +34,9 @@ __pycache__/
 /Preview/Hongyi/film.jpg
 /Preview/Hongyi/弘毅楼.html
 node_modules/
+# Optional exports from Tools/Lakeside/render.py --extras
+/SourceArt/Lakeside/Entrance.glb
+/SourceArt/Lakeside/Huilan.glb
+/SourceArt/Lakeside/Jinsong.glb
+/SourceArt/Lakeside/YuxinLake.glb
+/SourceArt/Lakeside/Lakeside.fbx

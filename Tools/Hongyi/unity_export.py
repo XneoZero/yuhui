@@ -11,7 +11,7 @@ import unity_links
 from unity_collision import collision
 
 DEST = Path(__file__).resolve().parents[2] / "Library/HongyiImport"
-SUPPORT = ("Library", "Walkways", "Access", "Site", "Gardens")
+SUPPORT = ("Library", "Access", "Site")
 FLOORS = {"场地":0., "首层":0., "二层":7.50, "三层":11.50, "四层":15.40,
           "五层":19.30, "屋顶":23.40, "主体":0.}
 

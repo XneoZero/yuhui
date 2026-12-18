@@ -11,7 +11,9 @@ public static partial class CampusBuilder
 {
     const string DistrictInput = "Library/DistrictSupport/Yuhui";
     static readonly string[] DistrictSupport = { "Walkways","Gardens","Avenue","Grandstand","Terraces","SouthGate" };
+    static readonly string[] DistrictMerged = { "ClockTower","Huilan","Jinsong","LakeGallery","YuxinLake" };
     static string DistrictPath(string name) => $"{DistrictRoot}/{name}.prefab";
+    static bool HasDistricts => File.Exists(DistrictPath(Gym));
 
     static void SaveDistrict(GameObject root)
     {
@@ -60,7 +62,7 @@ public static partial class CampusBuilder
         Replace("Xingjian",Gym);
         Replace("Huilan",Lake);
         foreach (string key in DistrictSupport) Replace(key,Names[key].label);
-        foreach (string key in new[] { "ClockTower","Huilan","Jinsong","LakeGallery","YuxinLake" })
+        foreach (string key in DistrictMerged)
         {
             var old = campus.Find(Names[key].group + "/" + Names[key].label);
             if (old) Object.DestroyImmediate(old.gameObject);

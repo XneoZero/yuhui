@@ -5,7 +5,7 @@ import json,sys,contextlib,io,argparse
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path[:0]=[str(HERE),str(HERE.parent/'Campus'),str(HERE.parent/'Hongyi')]
-import academies,approach,generate,routes,buildings,unity_links
+import academies,approach,generate,grounds,routes,buildings,unity_links
 from structure import Space,X0
 from classroom import DESK_LINES
 
@@ -108,7 +108,8 @@ def hull(f,name,faces):
 
 def export(dest):
     batch=generate.Model()
-    support(batch)
+    # District support uses support() separately for the campus planting.
+    batch.color('Ink',grounds.COLORS['Ink'])
     info={}
     for boya in (True,False):
         f=academies.assemble(boya)
@@ -143,7 +144,7 @@ def export(dest):
         if key+'_collision' in index:
             index[key+'_collision']['origin']=p['origin']
     path.write_text(json.dumps(layout,ensure_ascii=False),encoding='utf8')
-    print(len(info),'parts,',len(index)-len(info)-2,'colliders; Walkways, Gardens ->',dest)
+    print(len(info),'parts,',len(index)-len(info),'colliders ->',dest)
 
 
 if __name__=='__main__':
