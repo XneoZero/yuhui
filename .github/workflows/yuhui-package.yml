@@ -60,6 +60,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if gh api /users/XneoZero/packages/nuget/yuhui/versions 2>/dev/null \
+            | jq -e --arg v "${TAG#v}" 'any(.[]; .name == $v)' >/dev/null; then
+            echo "Version already present. Checking the published package."
+            exit 0
+          fi
           dotnet nuget add source "https://nuget.pkg.github.com/XneoZero/index.json" --name yuhui
           export NuGetPackageSourceCredentials_yuhui="Username=$GITHUB_ACTOR;Password=$GH_TOKEN;ValidAuthenticationTypes=Basic"
           dotnet nuget push "yuhui.${TAG#v}.nupkg" --source yuhui --api-key "$GH_TOKEN" --skip-duplicate
@@ -69,11 +74,21 @@ jobs:
           set -euo pipefail
           endpoint=/users/XneoZero/packages/nuget/yuhui
           for attempt in {1..6}; do
-            if gh api "$endpoint" --jq '{name,visibility,repo:.repository.full_name}' > package.json; then
-              jq -e '.visibility == "private" and .repo == "XneoZero/yuhui"' package.json
-              if gh api "$endpoint/versions" | jq -e --arg v "${TAG#v}" 'any(.[]; .name == $v)'; then
-                cat package.json
-                exit 0
+            if gh api "$endpoint" > package.json; then
+              jq '{name, visibility, html_url, repo: .repository.full_name, repoId: .repository.id}' package.json
+              jq -e '.visibility == "private"' package.json
+              if gh api "$endpoint/versions" > versions.json && \
+                 jq -e --arg v "${TAG#v}" 'any(.[]; .name == $v)' versions.json; then
+                jq --arg v "${TAG#v}" '.[] | select(.name==$v) | {name,html_url}' versions.json
+                if jq -e --arg repo "$GH_REPO" \
+                  '(.repository.full_name // "" | ascii_downcase) == ($repo | ascii_downcase)' package.json; then
+                  exit 0
+                fi
+                gh api graphql -f query='query { repository(owner:"XneoZero",name:"yuhui") { packages(first:100) { nodes { name packageType } } } }' > linkage.json
+                jq '.data.repository.packages.nodes' linkage.json
+                if jq -e 'any(.data.repository.packages.nodes[]; .packageType=="NUGET" and (.name|ascii_downcase)=="yuhui")' linkage.json; then
+                  exit 0
+                fi
               fi
             fi
             sleep 5
