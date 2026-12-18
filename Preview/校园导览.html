@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>育辉高中 · 校园导览</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;padding:0 clamp(16px,4vw,56px);color:#182f38;background:#f8f8f4;font:16px/1.75 "Microsoft YaHei",sans-serif}
+header,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0 15px;flex-wrap:wrap;border-bottom:1px solid #c9d3d2}
+header strong{letter-spacing:.06em;color:#19565b}a{color:#165a62;text-underline-offset:4px}nav{gap:22px;flex-wrap:wrap;font-size:14px}
+h1,h2{font-family:"Songti SC","SimSun",serif;letter-spacing:.03em;line-height:1.3;margin:0}h1{font-size:clamp(36px,4vw,56px)}h2{font-size:clamp(26px,3vw,34px)}
+p{color:#435c64;margin:.55em 0 1em}main{display:grid;grid-template-columns:1.55fr 1fr;gap:4%;align-items:center;margin-top:36px}main p{margin-top:1.25em}
+img{width:100%;height:auto;display:block;border-radius:5px}img:hover{filter:brightness(1.045);cursor:zoom-in}
+section{margin:48px 0;padding-top:28px;border-top:1px solid #c9d3d2}section>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+figure{margin:0}figcaption{margin-top:10px;font-weight:bold;font-size:19px}figure p{margin:4px 0;font-size:15px}span{flex:none;color:#22686b;font-size:13px;font-weight:400}
+kbd{display:inline-block;text-align:center;min-width:26px;border-radius:4px;background:#19565b;color:white;padding:1px 6px;font:600 14px/1.6 monospace}footer{padding:24px 0 48px;border-top:1px solid #c9d3d2}
+@media(max-width:790px){main,section>div{display:block}figure{margin-bottom:26px}h1{margin-top:20px}nav{gap:16px}section{margin:30px 0}}
+</style></head><body id="top">
+<header><strong>玉林市育辉高级中学</strong><nav><a href="#gymwalk">体艺馆与湖廊</a><a href="#new">后山与新场景</a><a href="#s1">二层连廊</a><a href="#s2">弘毅楼</a><a href="#s3">文体与园林</a></nav></header>
+<main><a href="Unity/Campus020.jpg"><img src="Unity/Campus020.jpg" alt="从南面俯瞰全校" width="1600" height="900"></a><div>
+<h1>校园导览 · 0.3.0</h1>
+<p>单击窗口开始漫游。走近门口，对准门扇或门洞，按 <kbd>E</kbd> 或单击左键开关。站在门扇前时请退一步，让门顺利开合。</p>
+<p>点击图片查看大图。标题旁的按键可在新版 Windows 试玩包（Windows-0.3.0）或 Unity 运行时使用。</p>
+<p><kbd>WASD</kbd> 移动　<kbd>Shift</kbd> 跑步<br><kbd>Tab</kbd> 俯视校园　<kbd>Esc</kbd> 释放鼠标</p>
+</div></main>
+<section id="doors"><h2>试一试交互门</h2><p>门扇和碰撞体同步移动。开合中再按一次会反向。部分原来只有门板的房间仅补了入口空间。</p><div>
+<figure><a href="Unity/Doors/GateClosed.jpg"><img src="Unity/Doors/GateClosed.jpg" alt="关闭后的南门栅栏"></a><figcaption>校园南门<span>漫游按 <kbd>1</kbd></span></figcaption><p>从校门外走近中间通道，可将两侧门扇伸出或收回。左右侧门单独控制。</p></figure>
+<figure><a href="Unity/Doors/GlassClosed.jpg"><img src="Unity/Doors/GlassClosed.jpg" alt="双苑玻璃厅入口"></a><figcaption>玻璃厅推拉门<span>漫游按 <kbd>F6</kbd></span></figcaption><p>进入门厅后转身看向石桥，操作正门。东西两端双开门分别通往两栋宿舍。</p></figure>
+<figure><a href="Unity/Doors/Boya.jpg"><img src="Unity/Doors/Boya.jpg" alt="博雅书院敞开的教室门"></a><figcaption>博雅书院 · 开门</figcaption><p>从走廊对准空门洞，也可以操作侧面的门扇。</p></figure>
+<figure><a href="Unity/Doors/BoyaClosed.jpg"><img src="Unity/Doors/BoyaClosed.jpg" alt="同一扇教室门关闭后"></a><figcaption>博雅书院 · 关门</figcaption><p>门扇回到门框内，角色无法直接穿过。再次按 E 打开。</p></figure>
+</div></section>
+<section id="gymwalk"><h2>体艺馆与湖畔回廊</h2><p>二楼跨楼连廊全部露天。湖边的廊顶仅供一楼遮雨，步行路线沿水岸和白石桥通向宿舍。</p><div>
+<figure><a href="Unity/GymAerial.jpg"><img src="Unity/GymAerial.jpg" alt="行健体艺馆与钟楼" width="1600" height="900" loading="lazy"></a>
+<figcaption>行健体艺馆与钟楼</figcaption><p>高看台靠操场，钟楼北侧保留主席台和低看台。</p></figure>
+<figure><a href="Unity/XingjianLink.jpg"><img src="Unity/XingjianLink.jpg" alt="弘毅楼到体艺馆" width="1600" height="900" loading="lazy"></a>
+<figcaption>弘毅楼到体艺馆<span>漫游按 <kbd>Y</kbd></span></figcaption><p>沿桥向西下到二层东廊，左转走东翼折返梯到一楼，向北走到尽头再左转进球场。</p></figure>
+<figure><a href="Unity/XingjianCourt.jpg"><img src="Unity/XingjianCourt.jpg" alt="行健体艺馆内场" width="1600" height="900" loading="lazy"></a>
+<figcaption>行健体艺馆内场<span>漫游按 <kbd>6</kbd></span></figcaption><p>篮球场中线两侧各有两片羽毛球场。东北角和西南角分别通往东廊和南廊。</p></figure>
+<figure><a href="Chengyi.jpg"><img src="Chengyi.jpg" alt="诚意书院西侧入口" width="1200" height="675" loading="lazy"></a>
+<figcaption>诚意书院西侧入口</figcaption><p>沿跑道向北，过低看台后从竖匾旁的开口进入内院。上方可见退进走廊和办公室外的深色百叶。 <a href="Unity/Chengyi.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Unity/LakeAerial.jpg"><img src="Unity/LakeAerial.jpg" alt="育心湖与双苑" width="1600" height="900" loading="lazy"></a>
+<figcaption>育心湖与双苑<span>漫游按 <kbd>N</kbd></span></figcaption><p>从南岸一楼回廊向东西两侧绕行，可从两端登岸。东侧折廊通往食堂。</p></figure>
+<figure><a href="Unity/LakeHall.jpg"><img src="Unity/LakeHall.jpg" alt="共用玻璃厅" width="1600" height="900" loading="lazy"></a>
+<figcaption>共用玻璃厅<span>漫游按 <kbd>F6</kbd></span></figcaption><p>左转通往蕙兰雅苑，右转通往劲松雅苑。按 F7 到蕙兰内院，按 F8 到劲松内院。</p></figure>
+</div></section>
+<section id="new"><h2>后山与奔月广场</h2><p>从跑道向北望，再经育心湖走向校园东侧。</p><div>
+<figure><a href="BackHill.jpg"><img src="BackHill.jpg" alt="跑道尽头的后山" width="1200" height="675" loading="lazy"></a>
+<figcaption>跑道尽头的后山<span>漫游按 <kbd>V</kbd></span></figcaption><p>按视频第 237 秒的朝向看西边的白墙和贤竹雅苑。高点在画面左侧，向宿舍前的步道降低。 <a href="Unity/BackHill.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Unity/LakeApproach.jpg"><img src="Unity/LakeApproach.jpg" alt="育心湖白石拱桥" width="1600" height="900" loading="lazy"></a>
+<figcaption>育心湖白石拱桥<span>漫游按 <kbd>L</kbd></span></figcaption><p>按 L 到南岸看拱桥，按 3 到桥前，向北过桥再上台阶进入玻璃厅。</p></figure>
+<figure><a href="Motto.jpg"><img src="Motto.jpg" alt="奔月广场西侧景石" width="1200" height="675" loading="lazy"></a>
+<figcaption>奔月广场西侧景石<span>漫游按 <kbd>J</kbd></span></figcaption><p>朝西读“未来已来 未来我来”。按 D34 确认朝向，具体石形与位置为估计。 <a href="Unity/Motto.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Benyue.jpg"><img src="Benyue.jpg" alt="奔月广场题名石" width="1200" height="675" loading="lazy"></a>
+<figcaption>奔月广场题名石</figcaption><p>参考 D1 的浅色景石、绿岛和深浅灰拼铺。</p></figure>
+</div></section>
+<section id="wings"><h2>教学区和生活区</h2><p>参照视频里的楼间视线、楼梯和室内陈设建模。</p><div>
+<figure><a href="WestWing.jpg"><img src="WestWing.jpg" alt="弘毅楼西侧百叶" width="1200" height="675" loading="lazy"></a>
+<figcaption>弘毅楼西侧百叶</figcaption><p>按 D18 向北，左边是诚意书院，前方依次是行知书院、蕙兰雅苑。</p></figure>
+<figure><a href="EastWing.jpg"><img src="EastWing.jpg" alt="博雅与弘毅之间" width="1200" height="675" loading="lazy"></a>
+<figcaption>博雅与弘毅之间</figcaption><p>按 D16 面向南，左侧博雅书院，右前方弘毅楼。</p></figure>
+<figure><a href="Arcade.jpg"><img src="Arcade.jpg" alt="书院底层通道" width="1200" height="675" loading="lazy"></a>
+<figcaption>书院底层通道</figcaption><p>从博雅西侧或诚意东侧进入各自内院。白柱与矮栏参考 D8，拍摄点为示意。</p></figure>
+<figure><a href="Entry.jpg"><img src="Entry.jpg" alt="弘毅广场与正门" width="1200" height="675" loading="lazy"></a>
+<figcaption>弘毅广场与正门</figcaption><p>从宽台阶向门内看，可以直接看到校徽墙。 <a href="Unity/Entry.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Classroom.jpg"><img src="Classroom.jpg" alt="教学楼样间" width="1200" height="675" loading="lazy"></a>
+<figcaption>教学楼样间<span>漫游按 <kbd>K</kbd></span></figcaption><p>课桌和书本参考 D23。房间暂放在行知书院二楼南翼。 <a href="Unity/Classroom.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Dorm.jpg"><img src="Dorm.jpg" alt="高三宿舍样间" width="1200" height="675" loading="lazy"></a>
+<figcaption>高三宿舍样间<span>漫游按 <kbd>U</kbd></span></figcaption><p>参考 D21 的上床下桌和储物柜。房间暂放在贤竹雅苑二楼。 <a href="Unity/Dorm.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Canteen.jpg"><img src="Canteen.jpg" alt="思源食堂一层" width="1200" height="675" loading="lazy"></a>
+<figcaption>思源食堂一层<span>漫游按 <kbd>F</kbd></span></figcaption><p>从中轴通道进入，左右为长桌和固定座椅。 <a href="Unity/Canteen.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Trays.jpg"><img src="Trays.jpg" alt="取餐与餐盘回收" width="1200" height="675" loading="lazy"></a>
+<figcaption>取餐与餐盘回收</figcaption><p>取餐窗和蓝色回收带按视频布置，传送带为静态模型。 <a href="Unity/Trays.jpg">查看 Unity 实机图</a></p></figure>
+</div></section>
+<section id="venue"><h2>体艺馆与演艺厅</h2><p>两座场馆都是三层。模型里的最大横向柱轴间距分别为 32.2 米和 33.8 米。</p><div>
+<figure><a href="Unity/XingjianEntry.jpg"><img src="Unity/XingjianEntry.jpg" alt="体艺馆东南入口" width="1600" height="900" loading="lazy"></a>
+<figcaption>体艺馆东南入口<span>漫游按 <kbd>T</kbd></span></figcaption><p>穿过门廊进入东翼，可沿一层通道往北走到球场入口。</p></figure>
+<figure><a href="Courtside.jpg"><img src="Courtside.jpg" alt="体艺馆三楼环廊" width="1200" height="675" loading="lazy"></a>
+<figcaption>体艺馆三楼环廊</figcaption><p>从二楼东南侧上三楼，可俯看球场。 <a href="Unity/Courtside.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Xingjian/level2.jpg"><img src="Xingjian/level2.jpg" alt="体艺馆二楼舞蹈室" width="1600" height="900" loading="lazy"></a>
+<figcaption>体艺馆二楼舞蹈室<span>漫游按 <kbd>I</kbd></span></figcaption><p>二层平面南侧是大小两间舞蹈室，室内北墙设有镜面。</p></figure>
+<figure><a href="Xingjian/classrooms.jpg"><img src="Xingjian/classrooms.jpg" alt="体艺馆二楼音乐教室" width="1600" height="900" loading="lazy"></a>
+<figcaption>体艺馆二楼音乐教室<span>漫游按 <kbd>O</kbd></span></figcaption><p>音乐教室在东翼，向北经过美术教室可到楼梯。</p></figure>
+<figure><a href="TheatreDoor.jpg"><img src="TheatreDoor.jpg" alt="明德演艺厅入口" width="1200" height="675" loading="lazy"></a>
+<figcaption>明德演艺厅入口</figcaption><p>入口按视频 02:53 的白字与深灰雨篷调整。进门后向东侧可以找到上三层的楼梯。 <a href="Unity/TheatreDoor.jpg">查看 Unity 实机图</a></p></figure>
+</div></section>
+<section id="s1"><h2>书院与连廊</h2><p>行知书院 5 层，诚意书院和博雅书院各 4 层。二楼露天连廊随楼层标高设台阶，诚意书院和博雅书院都可通往行知书院。</p><div>
+<figure><a href="Deck.jpg"><img src="Deck.jpg" alt="图书馆屋顶平台" width="1200" height="675" loading="lazy"></a>
+<figcaption>图书馆屋顶平台<span>漫游按 <kbd>5</kbd></span></figcaption><p>左侧是行知书院，右侧是弘毅楼。站在平台上向北走，下几级台阶就到行知书院。</p></figure>
+<figure><a href="Skywalk.jpg"><img src="Skywalk.jpg" alt="弘毅楼东侧连廊" width="1200" height="675" loading="lazy"></a>
+<figcaption>弘毅楼东侧连廊</figcaption><p>从弘毅楼二层向东，沿阶梯下到博雅书院二层。</p></figure>
+<figure><a href="LakeBridge.jpg"><img src="LakeBridge.jpg" alt="育心湖南岸" width="1200" height="675" loading="lazy"></a>
+<figcaption>育心湖南岸</figcaption><p>从行知书院一楼北侧出来，沿红砖地面向西走。<a href="Unity/LakeApproach.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Terraces.jpg"><img src="Terraces.jpg" alt="从同德园望向北排宿舍" width="1200" height="675" loading="lazy"></a>
+<figcaption>从同德园望向北排宿舍</figcaption><p>蕙兰、劲松两处地基比行知书院高，往西到馨桂、贤竹逐级升高。四栋宿舍均为 6 层。</p></figure>
+<figure><a href="Unity/LakeCourt.jpg"><img src="Unity/LakeCourt.jpg" alt="蕙兰雅苑内院" width="1600" height="900" loading="lazy"></a>
+<figcaption>蕙兰雅苑内院<span>漫游按 <kbd>F7</kbd></span></figcaption><p>从门厅往西进入穿堂，转向北进入内院。按 F8 可到东侧劲松雅苑。</p></figure>
+<figure><a href="Dining.jpg"><img src="Dining.jpg" alt="思源食堂西侧" width="1200" height="675" loading="lazy"></a>
+<figcaption>思源食堂西侧<span>漫游按 <kbd>0</kbd></span></figcaption><p>沿第一段楼梯上二楼平台，在右手边折返继续上三楼。</p></figure>
+</div></section>
+<section id="s2"><h2>走进弘毅楼</h2><p>从南门沿中轴线到达五层的弘毅楼。首层有挑高大厅，两侧保留架空空间。</p><div>
+<figure><a href="South.jpg"><img src="South.jpg" alt="校园南门" width="1200" height="675" loading="lazy"></a>
+<figcaption>校园南门<span>漫游按 <kbd>1</kbd></span></figcaption><p>从校门出发，沿中轴线向北走。 <a href="Unity/South.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Main.jpg"><img src="Main.jpg" alt="弘毅楼正面" width="1200" height="675" loading="lazy"></a>
+<figcaption>弘毅楼正面<span>漫游按 <kbd>4</kbd></span></figcaption><p>含首层挑高大厅共五层，三楼设置心理教室。 <a href="Unity/Main.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Lobby.jpg"><img src="Lobby.jpg" alt="校徽大堂" width="1200" height="675" loading="lazy"></a>
+<figcaption>校徽大堂<span>漫游按 <kbd>G</kbd></span></figcaption><p>从南门进来正对校徽墙。沿木格栅左右两侧都能走进中庭。 <a href="Unity/Lobby.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="Display.jpg"><img src="Display.jpg" alt="中厅西侧电子屏" width="1200" height="675" loading="lazy"></a>
+<figcaption>中厅西侧电子屏<span>漫游按 <kbd>H</kbd></span></figcaption><p>电子屏装在西侧黄墙朝东的一面。面对屏幕，沿右边的开口可以绕到乒乓球区。 <a href="Unity/Display.jpg">查看 Unity 实机图</a></p></figure>
+<figure><a href="TableTennis.jpg"><img src="TableTennis.jpg" alt="西南角乒乓球区" width="1200" height="675" loading="lazy"></a>
+<figcaption>西南角乒乓球区</figcaption><p>转身就是西侧架空处，朝外能看到体艺馆。</p></figure>
+<figure><a href="Courtyard.jpg"><img src="Courtyard.jpg" alt="弘毅楼中庭" width="1200" height="675" loading="lazy"></a>
+<figcaption>弘毅楼中庭</figcaption><p>从中庭向北看各层走廊。</p></figure>
+<figure><a href="Psychology.jpg"><img src="Psychology.jpg" alt="三楼心理教室" width="1200" height="675" loading="lazy"></a>
+<figcaption>三楼心理教室<span>漫游按 <kbd>P</kbd></span></figcaption><p>根据视频里的彩色桌椅布置。教室暂放在北翼。</p></figure>
+<figure><a href="Meeting.jpg"><img src="Meeting.jpg" alt="图书馆东侧小报告厅" width="1200" height="675" loading="lazy"></a>
+<figcaption>图书馆东侧小报告厅<span>漫游按 <kbd>M</kbd></span></figcaption><p>位于平台下方，室内参考家长会镜头。</p></figure>
+<figure><a href="GateElevation.jpg"><img src="GateElevation.jpg" alt="校门与弘毅楼" width="1200" height="675" loading="lazy"></a>
+<figcaption>校门与弘毅楼</figcaption><p>从校门外较高的位置对照主楼和两侧建筑的比例。</p></figure>
+</div></section>
+<section id="s3"><h2>操场、场馆与亭子</h2><p>沿操场看台经过体艺馆，再往北走到书院和后山之间。</p><div>
+<figure><a href="Field.jpg"><img src="Field.jpg" alt="从球场看主席台" width="1200" height="675" loading="lazy"></a>
+<figcaption>从球场看主席台<span>漫游按 <kbd>2</kbd></span></figcaption><p>左侧诚意书院，右侧是行健体艺馆和钟楼。</p></figure>
+<figure><a href="TrackElevation.jpg"><img src="TrackElevation.jpg" alt="看台与钟楼" width="1200" height="675" loading="lazy"></a>
+<figcaption>看台与钟楼</figcaption><p>低看台与主席台相接，体艺馆一侧的看台更高。</p></figure>
+<figure><a href="Unity/XingjianCourt.jpg"><img src="Unity/XingjianCourt.jpg" alt="行健体艺馆" width="1600" height="900" loading="lazy"></a>
+<figcaption>行健体艺馆<span>漫游按 <kbd>6</kbd></span></figcaption><p>木地板球场上方通高，二楼东廊和南廊环绕球场。</p></figure>
+<figure><a href="Unity/GymArts.jpg"><img src="Unity/GymArts.jpg" alt="二楼美术教室" width="1600" height="900" loading="lazy"></a>
+<figcaption>二楼美术教室<span>漫游按 <kbd>B</kbd></span></figcaption><p>东翼美术教室内景，靠走廊一侧开门。</p></figure>
+<figure><a href="Theatre.jpg"><img src="Theatre.jpg" alt="明德演艺厅" width="1200" height="675" loading="lazy"></a>
+<figcaption>明德演艺厅<span>漫游按 <kbd>7</kbd></span></figcaption><p>从观众席看舞台。座席和舞台朝向为估放。</p></figure>
+<figure><a href="Red.jpg"><img src="Red.jpg" alt="红柱双檐亭" width="1200" height="675" loading="lazy"></a>
+<figcaption>红柱双檐亭<span>漫游按 <kbd>8</kbd></span></figcaption><p>诚意书院北边、行知书院西边。</p></figure>
+<figure><a href="Grey.jpg"><img src="Grey.jpg" alt="灰白亭" width="1200" height="675" loading="lazy"></a>
+<figcaption>灰白亭<span>漫游按 <kbd>9</kbd></span></figcaption><p>在贤竹雅苑西边的高地。</p></figure>
+</div></section>
+<footer><a href="#top">回到顶部 ↑</a><p>本页包含 Unity 实机图、单体剖面和早期 Blender 预览，当前布局以 Unity 0.3.0 为准。层数和相对高差按校友反馈修订，实际米数、连接点及室内布局为估计。</p></footer>
+</body></html>

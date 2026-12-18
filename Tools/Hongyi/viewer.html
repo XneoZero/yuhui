@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>弘毅楼 · 单体模型</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#183a3c;--main:#0a7068;--line:#d8dcd7;--muted:#637676;--paper:#fbfbf8}
+body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 "Microsoft YaHei",system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,.row,#caption,#modes{display:flex;align-items:center;gap:12px}header{padding:14px 24px;gap:18px;border-bottom:1px solid var(--line)}h1{font-size:23px;margin:0;letter-spacing:.1em}h2{font-size:17px;margin:0;font-weight:600}
+small,#help{color:var(--muted);font-size:12px} #brand{font-family:SimSun,serif;color:white;background:var(--main);font-size:25px;font-weight:bold;display:grid;place-items:center;width:41px;height:41px;border-radius:5px}button,select{font:inherit;color:inherit;background:none;border:1px solid transparent;cursor:pointer;border-radius:6px;padding:6px 12px;white-space:nowrap}
+button:hover{background:#e5eeeb}button:disabled{opacity:.4;cursor:default}button[aria-pressed=true]{background:var(--main);color:white}
+#modes{background:#eef0eb;border-radius:8px;gap:3px;margin-left:auto;padding:4px} .line{border-color:var(--line);background:var(--paper)}
+nav{padding:9px 22px;gap:7px;overflow:auto;flex:none;border-bottom:1px solid var(--line)}
+nav button[aria-pressed=true]{background:#d8ebe5;color:#075f58;font-weight:700}
+main{display:grid;grid-template-columns:241px 1fr;min-height:0;flex:1}
+aside{overflow:auto;padding:10px;border-right:1px solid var(--line);scrollbar-width:thin}
+aside button{display:flex;align-items:center;width:100%;text-align:left;gap:10px;white-space:normal;padding:7px;border-radius:7px;line-height:1.35;margin-bottom:4px;font-size:13px}aside img{width:77px;aspect-ratio:1.6;border-radius:4px;object-fit:cover}aside b{display:block;font:11px/1.8 Consolas,monospace;opacity:.76;letter-spacing:1px}
+article{display:flex;min-width:0;min-height:0;flex-direction:column}
+#caption{padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}#tools{margin-left:auto;gap:6px}#tools button{font-size:13px;padding:4px 9px}
+#stage{position:relative;display:flex;min-height:0;flex:1;overflow:hidden;background:#ebeae8}
+#viewport,#still,#reference{flex:1;min-width:0;width:100%;height:100%;position:relative}#stage img{width:100%;height:100%;object-fit:contain;display:block}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}canvas:active{cursor:grabbing}
+#reference{background:#e2e4e0;border-left:2px solid white}#reference small,#tag{position:absolute;top:12px;left:12px;font-size:12px;padding:5px 11px;color:white;background:#153734d9;border-radius:5px}
+#pick{position:absolute;bottom:12px;left:12px;right:12px;display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:7px 10px 7px 14px;border-radius:8px;background:#fffffff5}#coords{flex:1;font-size:12px}
+#over{display:flex;gap:6px;align-items:center;font-size:12px;white-space:nowrap;color:var(--muted);margin-right:6px}input{accent-color:var(--main);width:93px}
+#plan{font-size:13px;padding:4px 6px;background:#eef4f0;border-color:#d4e2da}
+@media(max-width:1150px){#tools{width:100%;justify-content:flex-end}#over{margin-right:auto}}
+@media(max-width:760px){#tools{width:100%;justify-content:space-between;flex-wrap:wrap}#over{margin:0;font-size:11px}input{width:62px}#out{min-width:38px!important}#plan{font-size:12px}#over label{font-size:0}#over label:after{content:'剖切';font-size:12px}}
+#out{font:13px Consolas,monospace;min-width:54px}#prev,#next{font-size:19px;padding:1px 10px} #step{font:13px Consolas,monospace;color:var(--main)}footer{justify-content:space-between;min-height:58px;border-top:1px solid var(--line);padding:9px 20px;font-size:13px;gap:10px}
+[hidden]{display:none!important}
+@media(max-width:950px){.wide{display:none}main{grid-template-columns:185px 1fr}aside img{width:63px}#caption{padding:9px}#tools button{padding:4px 6px}}
+@media(max-width:760px){header{gap:7px;padding:9px 10px}h1{font-size:18px}h2{font-size:15px}#brand{width:32px;height:32px;font-size:19px}#modes button{font-size:12px;padding:5px 7px}nav{padding:6px;gap:0}nav button{font-size:12px;padding:6px 10px}main{display:flex;flex-direction:column-reverse}aside{flex:none;display:flex;padding:3px;height:78px;border:0;border-top:1px solid var(--line)}aside button{width:136px;flex:none;font-size:11px;margin:0;padding:4px;gap:6px}aside img{width:64px}article{flex:1}#caption{gap:5px}#tools{gap:1px}#tools button{font-size:12px;padding:4px}footer{padding:7px 9px;font-size:12px;min-height:42px}#stage{flex-direction:column}#stage>div{min-height:0}#help{display:none}#pick{font-size:12px}#reference{border-left:none}#prev,#next{padding:1px 7px}}
+</style>
+<header><div id="brand">弘</div><h1>弘毅楼</h1><small class="wide">玉林市育辉高级中学　/　综合楼 · 5 层</small><div id="modes"><button id="three">三维模型</button><button id="photo">渲染图</button></div><button class="line wide" id="full">全屏</button></header>
+<nav id="nav" aria-label="视角分类"></nav>
+<main><aside id="list" aria-label="相机"></aside><article>
+<div id="caption"><button class="line" id="prev" title="上一个视角">‹</button><span id="step"></span><button class="line" id="next" title="下一个视角">›</button><h2 id="heading"></h2>
+<select class="line" id="plan" aria-label="选择楼层平面">
+<option value="" disabled>分层俯视</option>
+<option value="first">一层</option><option value="both">二层</option><option value="upper3">三层</option>
+<option value="upper4">四层</option><option value="upper5">五层</option><option value="roof">屋顶</option>
+</select>
+<div id="tools" class="row"><div id="over"><label for="cut">剖切高度</label><input type="range" min=".1" max="27.5" step=".1" value="27.5" id="cut"><span id="out">完整</span></div><button class="line" id="links">连廊</button><button class="line" id="roof">屋顶</button><button class="line" id="trees">树木</button><button class="line" id="reset">复位</button></div></div>
+<div id="stage">
+<div id="viewport" hidden><canvas id="canvas"></canvas>
+
+<div id="pick" hidden><span id="coords"></span><button class="line" id="copy">复制位置</button><button id="close">×</button></div></div>
+<div id="still"><img id="image" alt="弘毅楼模型"></div>
+</div>
+<footer><span id="note"></span><span id="help"></span></footer></article></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__APP__</script>
+</html>

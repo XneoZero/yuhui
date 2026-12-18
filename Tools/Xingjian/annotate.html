@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>行健体艺馆 · 内部标注</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:14px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#1f3535;background:#edf0ee}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;user-select:none;-webkit-user-select:none}
+header,footer,nav,button,.group,label{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px;padding:12px clamp(12px,2.6vw,42px);background:#fff}
+header{border-bottom:1px solid #e7ebe9}
+h1{font-size:19px;letter-spacing:.05em;margin:0}
+h1 span{font-weight:400;font-size:14px;color:#617171;padding-left:10px}
+button,select{border:none;color:inherit;background:transparent;cursor:pointer;font:inherit;white-space:nowrap;touch-action:manipulation}
+button{justify-content:center;gap:6px;min-height:36px;padding:0 11px;border-radius:8px;transition:background .12s}
+button:hover:not(:disabled){background:#e9eeeb}
+button:focus-visible,select:focus-visible{outline:2px solid #31837e;outline-offset:2px}
+button:disabled{opacity:.32;cursor:default}
+svg{width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#floors{gap:3px;padding:3px;background:#edf0ee;border-radius:10px}
+#floors button{padding:0 23px;min-height:34px}
+#floors button[aria-pressed=true],#export{background:#244644;color:white;font-weight:600}
+#export{min-height:40px;padding:0 16px}
+#export:hover{background:#305c59}
+nav{justify-content:center;gap:16px;padding:8px;background:#fafbf9;box-shadow:0 1px 0 #d7dedb;z-index:1}
+nav .group{gap:2px}
+nav .group+.group{border-left:1px solid #d9dedc;padding-left:16px}
+#tools [aria-pressed=true]{background:#d9e8e5;color:#134b47;font-weight:600}
+.color{padding:0;width:30px;border-radius:50%}
+.color::before{content:"";width:18px;height:18px;background:var(--ink);border-radius:50%;border:2px solid transparent;background-clip:content-box}
+.color[aria-pressed=true]::before{outline:2px solid var(--ink)}
+label{margin-left:8px;font-size:13px;gap:4px}
+select{padding:5px 4px;border:1px solid #dbe1de;border-radius:6px;background:#fff}
+#clear{color:#9b472d}
+main{position:relative;overflow:hidden;touch-action:none;cursor:crosshair;overscroll-behavior:contain}
+#paper{position:absolute;top:0;left:0;width:3000px;height:2600px;transform-origin:0 0;box-shadow:0 10px 70px #2b433d23;background:white;pointer-events:none}
+#paper>*{position:absolute;inset:0;width:100%;height:100%}
+#paper svg{stroke:none}
+#ring{position:absolute;pointer-events:none;border:1px solid #243c3b;border-radius:50%;box-shadow:0 0 0 1px #fff;transform:translate(-50%,-50%)}
+footer{border-top:1px solid #d9dedc;padding-block:7px max(env(safe-area-inset-bottom),7px);font-size:12px;color:#5f6e6d}
+footer button{min-height:32px;padding:0 8px;color:#284540;font-size:13px}
+output{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+footer #message{color:#305953}
+#touch{display:none}
+@media(pointer:coarse){#touch{display:inline}#mouse{display:none}}
+@media(max-width:1020px){
+ nav{gap:9px}nav .group+.group{padding-left:9px}
+ nav button{padding-inline:7px}
+ #history button span,#hints{display:none}
+}
+@media(max-width:760px){
+ header{padding:8px 10px;gap:6px}
+ h1{font-size:16px}h1 span,.wide{display:none}
+ #floors button{padding-inline:14px}
+ #export{padding-inline:10px}
+ nav{display:grid;grid-template-columns:1fr auto;gap:2px;padding:4px 8px}
+ nav .group+.group{border:none;padding-left:0}
+ nav .group{justify-content:space-around}
+ #tools{grid-area:1/1/2/3}
+ #colors{justify-content:flex-start}
+ nav button{min-height:38px}
+ #history button{min-width:36px}
+ footer{gap:2px;padding-inline:8px}
+ label{margin-left:5px}
+}
+@media(max-width:420px){
+ #floors button{padding-inline:10px}
+ #export{font-size:13px;gap:4px}
+ .color{width:26px}nav .group{gap:0}
+ #message{max-width:13em;font-size:11px}
+ #tools button{font-size:13px;gap:4px}
+ footer button{padding-inline:5px}
+}
+@media(max-width:360px){
+ h1{font-size:14px}
+ #export svg{display:none}
+ nav{padding-inline:4px}
+ .color{width:24px}
+ #tools button{padding-inline:5px;gap:3px}
+ select{padding-inline:0}
+}
+@media(max-height:530px) and (min-width:490px){
+ header{padding-block:4px}
+ nav{display:flex;padding-block:3px;gap:6px}
+ nav button{min-height:32px}
+ nav button span,label span{display:none}
+ #colors{gap:0}
+ footer{padding-block:2px}
+}
+</style>
+<header>
+  <h1>行健体艺馆<span>内部标注</span></h1>
+  <div class="group" id="floors" aria-label="切换水平剖面">
+    <button data-floor="0" aria-pressed="true">一层</button>
+    <button data-floor="1" aria-pressed="false">二层</button>
+  </div>
+  <button id="export" title="导出当前楼层原尺寸图片">
+    <svg viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    导出<span id="current" class="wide">一层</span>PNG
+  </button>
+</header>
+<nav aria-label="绘图工具">
+  <div class="group" id="tools">
+    <button data-tool="pen" aria-pressed="true" title="手绘 (B)" aria-label="手绘">
+      <svg viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM13 6l5 5M4 15l5 5"/></svg><span>手绘</span>
+    </button>
+    <button data-tool="line" aria-pressed="false" title="直线 (L) · 按住 Shift 约束角度" aria-label="直线">
+      <svg viewBox="0 0 24 24"><path d="M6 18 18 6"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg><span>直线</span>
+    </button>
+    <button data-tool="text" aria-pressed="false" title="文字 (T) · 点击房间中心填写名称" aria-label="文字">
+      <svg viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16M8 20h8"/></svg><span>文字</span>
+    </button>
+    <button data-tool="eraser" aria-pressed="false" title="只擦除笔迹 (E)" aria-label="橡皮">
+      <svg viewBox="0 0 24 24"><path d="m3 13 11-11 8 8-10 10H9l-6-6zM8 8l8 8M9 20h13"/></svg><span>橡皮</span>
+    </button>
+    <button data-tool="pan" aria-pressed="false" title="平移 (H) · 也可按住空格拖动" aria-label="平移">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span>平移</span>
+    </button>
+  </div>
+  <div class="group" id="colors">
+    <button class="color" data-ink="#d73632" aria-pressed="true" aria-label="朱红" title="朱红"></button>
+    <button class="color" data-ink="#1761c0" aria-pressed="false" aria-label="蓝色" title="蓝色"></button>
+    <button class="color" data-ink="#028057" aria-pressed="false" aria-label="绿色" title="绿色"></button>
+    <button class="color" data-ink="#212832" aria-pressed="false" aria-label="深灰" title="深灰"></button>
+    <label><span id="weightLabel">粗细</span><select id="weight" aria-label="笔迹粗细">
+      <option value="5">细</option><option value="10" selected>中</option><option value="20">粗</option>
+    </select></label>
+  </div>
+  <div class="group" id="history">
+    <button id="undo" title="撤销 (Ctrl+Z)" aria-label="撤销" disabled>
+      <svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M4 10h9q8 0 8 10"/></svg><span>撤销</span>
+    </button>
+    <button id="redo" title="重做 (Ctrl+Y)" aria-label="重做" disabled>
+      <svg viewBox="0 0 24 24"><path d="m15 4 6 6-6 6M20 10h-9q-8 0-8 10"/></svg><span>重做</span>
+    </button>
+    <button id="clear" title="清空本层笔迹" aria-label="清空本层笔迹" disabled>
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>清空本层</span>
+    </button>
+  </div>
+</nav>
+<main aria-label="水平剖面标注区">
+  <div id="paper">
+    <img alt="一层水平剖面" src="data:image/png;base64,__1F__">
+    <img alt="二层水平剖面" src="data:image/png;base64,__2F__" hidden>
+    <canvas id="ink" width="3000" height="2600"></canvas>
+    <svg viewBox="0 0 3000 2600"><line id="guide" stroke-linecap="round"/></svg>
+  </div>
+  <div hidden id="ring"></div>
+</main>
+<footer>
+  <div id="message" role="status">笔迹暂存于本机浏览器，请导出 PNG 保存。</div>
+  <div id="hints"><span id="mouse">滚轮缩放 · 空格拖动平移 · Shift 约束直线</span><span id="touch">单指绘制 · 双指缩放和平移</span></div>
+  <div class="group">
+    <button id="minus" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output id="zoom"></output>
+    <button id="plus" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="fit">适应窗口</button>
+  </div>
+</footer>
+<script>
+"use strict"
+const $ = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const stage = $("main"), paper = $("#paper"), canvas = $("#ink")
+const images = all("img"), guide = $("#guide"), ring = $("#ring")
+const W = canvas.width, H = canvas.height, ctx = canvas.getContext("2d")
+const names = ["一层","二层"]
+const pages = names.map((name,i) => ({
+  name, key: "xingjian-plan-v1/" + location.pathname + "/" + i,
+  actions: [], redo: [], failed: false
+}))
+let page = pages[0], tool = "pen", color = $(".color").dataset.ink
+let stroke, mode, space = false
+const pointers = new Map()
+let scale, minimum, left, topEdge
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v))
+const thickness = () => +$("#weight").value * (tool === "eraser" ? 5 : 1)
+function status() {
+  $("#message").textContent = page.failed
+    ? "本层笔迹无法暂存，请及时导出 PNG。"
+    : "笔迹暂存于本机浏览器，请导出 PNG 保存。"
+}
+function save() {
+  try {
+    localStorage.setItem(page.key,JSON.stringify(page.actions))
+    page.failed = false
+  } catch { page.failed = true }
+  status()
+}
+for (const p of pages) {
+  try {
+    const data = JSON.parse(localStorage.getItem(p.key) || "[]")
+    if (!Array.isArray(data) || !data.every(a => a?.kind === "clear" ||
+       (Array.isArray(a?.pts) && a.pts.length >= 2 && a.pts.every(Number.isFinite))))
+      throw Error("无法读取笔迹")
+    p.actions = data
+  } catch { p.failed = true }
+}
+function sync() {
+  $("#undo").disabled = !page.actions.length
+  $("#redo").disabled = !page.redo.length
+  $("#clear").disabled = !page.actions.length || page.actions.at(-1).kind === "clear"
+}
+function paint(a,start=0) {
+  const p = a.pts
+  ctx.globalCompositeOperation = a.kind === "eraser" ? "destination-out" : "source-over"
+  ctx.lineWidth = a.w
+  ctx.lineCap = ctx.lineJoin = "round"
+  ctx.strokeStyle = ctx.fillStyle = a.color
+  ctx.beginPath()
+  if (a.kind === "text") {
+    const [weight,size] = a.w === 5 ? [400,38] : a.w === 20 ? [700,80] : [600,55]
+    ctx.font = weight+' '+size+'px "Microsoft YaHei UI","PingFang SC",sans-serif'
+    ctx.textBaseline = "middle"
+    ctx.textAlign = "center"
+    const r = Math.min(W-20,ctx.measureText(a.text).width)/2+8
+    ctx.fillText(a.text,clamp(p[0],r,W-r),clamp(p[1],size*.65,H-size*.65),W-20)
+  } else if (p.length === 2) {
+    ctx.arc(p[0],p[1],a.w/2,0,2*Math.PI)
+    ctx.fill()
+  } else {
+    ctx.moveTo(p[start],p[start+1])
+    for (let i=start+2; i<p.length; i+=2) ctx.lineTo(p[i],p[i+1])
+    ctx.stroke()
+  }
+}
+function replay() {
+  ctx.clearRect(0,0,W,H)
+  const list = page.actions
+  let first = list.length
+  while (first && list[first-1].kind !== "clear") first--
+  for (let i=first; i<list.length; i++) paint(list[i])
+  sync()
+}
+function add(action) {
+  page.actions.push(action)
+  page.redo.length = 0
+  sync()
+  save()
+}
+function historyStep(undo) {
+  cancel()
+  const [from,to] = undo ? [page.actions,page.redo] : [page.redo,page.actions]
+  if (!from.length) return
+  to.push(from.pop())
+  replay()
+  save()
+}
+$("#undo").onclick = () => historyStep(true)
+$("#redo").onclick = () => historyStep(false)
+$("#clear").onclick = () => {
+  cancel()
+  if (!confirm("清空" + page.name + "的全部笔迹和文字？另一层会保留。")) return
+  add({kind:"clear"})
+  replay()
+}
+function chooseFloor(i) {
+  cancel()
+  page = pages[i]
+  images.forEach((img,j) => img.hidden = j!==i)
+  all("[data-floor]").forEach((button,j) => button.setAttribute("aria-pressed",j===i))
+  $("#current").textContent = page.name
+  replay()
+  status()
+}
+all("[data-floor]").forEach((button,i) => button.onclick = () => chooseFloor(i))
+function cursor() {
+  stage.style.cursor = mode === "pan" ? "grabbing" : space || tool === "pan" ? "grab" :
+    tool === "text" ? "text" : "crosshair"
+  ring.hidden = true
+}
+function chooseTool(next) {
+  cancel()
+  tool = next
+  const text = tool === "text"
+  $("#weightLabel").textContent = text ? "字号" : "粗细"
+  $("#weight").setAttribute("aria-label",text ? "文字大小" : "笔迹粗细")
+  all("#weight option").forEach((o,i) => o.textContent = (text ? "小中大" : "细中粗")[i])
+  all("[data-tool]").forEach(b => b.setAttribute("aria-pressed",b.dataset.tool === tool))
+  cursor()
+}
+for (const b of all("[data-tool]")) b.onclick = () => chooseTool(b.dataset.tool)
+for (const b of all(".color")) {
+  b.style.setProperty("--ink",b.dataset.ink)
+  b.onclick = () => {
+    color = b.dataset.ink
+    if (tool === "eraser" || tool === "pan") chooseTool("pen")
+    all(".color").forEach(c => c.setAttribute("aria-pressed",c===b))
+  }
+}
+
+// 只变换显示区域。笔画、橡皮与导出文件都使用原图像素坐标。
+function applyView() {
+  const bound = (n,space) => clamp(n,Math.min(0,space)-25,Math.max(0,space)+25)
+  left = bound(left,stage.clientWidth-W*scale)
+  topEdge = bound(topEdge,stage.clientHeight-H*scale)
+  paper.style.transform = "translate("+left+"px,"+topEdge+"px) scale("+scale+")"
+  $("#zoom").value = Math.round(scale/minimum*100)+"%"
+}
+function fit() {
+  const margin = stage.clientWidth<600 ? 8 : 15
+  scale = minimum = Math.max(.01,Math.min((stage.clientWidth-margin*2)/W,(stage.clientHeight-margin*2)/H))
+  left = (stage.clientWidth-W*scale)/2
+  topEdge = (stage.clientHeight-H*scale)/2
+  ring.hidden = true
+  applyView()
+}
+function zoomBy(factor,anchor,to=anchor) {
+  const newScale = clamp(scale*factor,minimum,Math.max(2,minimum*12))
+  left = to.x-(anchor.x-left)*newScale/scale
+  topEdge = to.y-(anchor.y-topEdge)*newScale/scale
+  scale = newScale
+  ring.hidden = true
+  if (scale===minimum) return fit()
+  applyView()
+}
+for (const id of ["plus","minus"]) $("#"+id).onclick = () =>
+  zoomBy(id === "plus" ? 1.35 : 1/1.35,{x:stage.clientWidth/2,y:stage.clientHeight/2})
+$("#fit").onclick = fit
+const position = e => {
+  const rect = stage.getBoundingClientRect()
+  return {x:e.clientX-rect.left,y:e.clientY-rect.top}
+}
+const pixel = p => [Math.round((p.x-left)/scale),Math.round((p.y-topEdge)/scale)]
+stage.onwheel = e => {
+  e.preventDefault()
+  if (!mode) zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-250,250)*.002),position(e))
+}
+stage.oncontextmenu = e => e.preventDefault()
+function resetStroke() {
+  guide.removeAttribute("stroke")
+  if (stroke) replay()
+  stroke = null
+}
+function cancel() {
+  resetStroke()
+  mode = null
+  pointers.clear()
+  cursor()
+}
+function pair() {
+  const [a,b] = pointers.values()
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+}
+function extend(event) {
+  const p = stroke.pts
+  let [x,y] = pixel(position(event))
+  if (stroke.kind === "line") {
+    if (event.shiftKey) {
+      const angle = Math.round(Math.atan2(y-p[1],x-p[0])*4/Math.PI)*Math.PI/4
+      const length = Math.hypot(x-p[0],y-p[1])
+      x = p[0]+Math.round(Math.cos(angle)*length)
+      y = p[1]+Math.round(Math.sin(angle)*length)
+    }
+    p[2] = x
+    p[3] = y
+    for (const [key,val] of Object.entries({x1:p[0],y1:p[1],x2:x,y2:y,stroke:stroke.color,"stroke-width":stroke.w}))
+      guide.setAttribute(key,val)
+  } else if (p.at(-2)!==x || p.at(-1)!==y) {
+    p.push(x,y)
+    paint(stroke,p.length-4)
+  }
+}
+stage.onpointerdown = e => {
+  e.preventDefault()
+  if (pointers.size>=2) return
+  const pos = position(e)
+  stage.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId,pos)
+  if (pointers.size===2) {
+    resetStroke()
+    mode = "pinch"
+  } else {
+    const [x,y] = pixel(pos)
+    if (space || e.button!==0 || tool==="pan" || x<0 || x>W || y<0 || y>H) mode="pan"
+    else if (tool==="text") mode="text"
+    else {
+      mode="draw"
+      stroke = {kind:tool,color,w:thickness(),pts:[x,y]}
+      if (tool!=="line") paint(stroke)
+    }
+  }
+  cursor()
+}
+stage.onpointermove = e => {
+  const pos = position(e)
+  if (tool==="eraser" && !space && e.pointerType!=="touch" && (!mode || mode==="draw")) {
+    ring.hidden = false
+    ring.style.width = ring.style.height = thickness()*scale+"px"
+    ring.style.left = pos.x+"px"
+    ring.style.top = pos.y+"px"
+  }
+  if (!pointers.has(e.pointerId)) return
+  const prev = mode==="pinch" ? pair() : pointers.get(e.pointerId)
+  pointers.set(e.pointerId,pos)
+  if (mode==="pinch") {
+    const next = pair()
+    zoomBy(next.d/prev.d,prev,next)
+  } else if (mode==="pan") {
+    left += pos.x-prev.x
+    topEdge += pos.y-prev.y
+    applyView()
+  } else if (mode==="draw") {
+    const events = e.getCoalescedEvents?.()
+    if (events?.length && tool!=="line") events.forEach(extend)
+    else extend(e)
+  }
+}
+stage.onpointerup = e => {
+  if (!pointers.delete(e.pointerId)) return
+  if (mode==="text") {
+    const pts = pixel(position(e))
+    mode = null
+    const text = prompt("输入房间名或文字说明，文字将以点击处为中心。")?.trim()
+    if (text) {
+      const label = {kind:"text",pts,text,color,w:thickness()}
+      paint(label)
+      add(label)
+    }
+  } else if (mode==="draw") {
+    extend(e)
+    if (stroke.kind==="line") {
+      guide.removeAttribute("stroke")
+      paint(stroke)
+    }
+    add(stroke)
+    stroke = null
+  }
+  mode = pointers.size ? "pan" : null
+  cursor()
+}
+stage.onpointerleave = () => ring.hidden = true
+stage.onpointercancel = stage.onlostpointercapture = e => {
+  if (pointers.has(e.pointerId)) cancel()
+}
+window.onblur = () => { space=false; cancel() }
+window.onkeydown = e => {
+  if (e.target.tagName==="SELECT") return
+  const key = e.key.toLowerCase()
+  if (e.ctrlKey || e.metaKey) {
+    if (key==="z" || key==="y") {
+      e.preventDefault()
+      historyStep(key==="z" && !e.shiftKey)
+    }
+  } else if (key==="escape") cancel()
+  else if (key===" " && e.target.tagName!=="BUTTON") {
+    e.preventDefault()
+    space=true
+    cursor()
+  } else if (["b","l","t","e","h"].includes(key))
+    chooseTool({b:"pen",l:"line",t:"text",e:"eraser",h:"pan"}[key])
+}
+window.onkeyup = e => { if (e.key===" ") {space=false;cursor()} }
+// 保留鼠标操作工具栏之后用空格平移的能力，不影响键盘焦点导航。
+for (const b of all("button")) b.addEventListener("pointerdown",e => e.preventDefault())
+$("#export").onclick = async () => {
+  cancel()
+  const button = $("#export")
+  const index = pages.indexOf(page)
+  const result = document.createElement("canvas")
+  const filename = "行健体艺馆-"+page.name+"-内部标注.png"
+  button.disabled = true
+  try {
+    await images[index].decode()
+    if (pages[index] !== page) return
+    result.width = W
+    result.height = H
+    const out = result.getContext("2d")
+    out.drawImage(images[index],0,0)
+    out.drawImage(canvas,0,0)
+    const png = await new Promise(resolve => result.toBlob(resolve,"image/png"))
+    if (!png) throw Error()
+    const link = document.createElement("a")
+    link.href = URL.createObjectURL(png)
+    link.download = filename
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href),60000)
+  } catch {
+    alert("未能生成图片，请保留本页，使用支持 PNG 导出的浏览器重试。")
+  } finally {
+    result.width = result.height = 0
+    button.disabled = false
+  }
+}
+chooseFloor(0)
+new ResizeObserver(fit).observe(stage)
+fit()
+</script>
+</html>

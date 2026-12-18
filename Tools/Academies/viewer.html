@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>双书院 · 玉林市育辉高级中学</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#163f3a;--muted:#596965;--gold:#a06d3b;--paper:#fcfbf7;--line:#213e3920;--pad:clamp(15px,2.4vw,40px)}
+body {margin:0;display:flex;flex-direction:column;height:100dvh;font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+button {border:0;color:inherit;background:none;cursor:pointer;font:inherit;white-space:nowrap;display:flex;gap:7px;align-items:center;justify-content:center;border-radius:7px;padding:0 12px;height:38px;transition:background .16s,color .16s}
+button:hover {background:#e3ebe6}
+button:focus-visible {outline:2px solid var(--gold);outline-offset:1px}
+button[aria-pressed=true] {color:#fffdf4;background:var(--ink)}
+svg {fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+header {display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:14px var(--pad);border-bottom:1px solid var(--line)}
+h1 {margin:0;display:flex;align-items:center;gap:12px;font:700 18px/1.2 SimSun,serif;letter-spacing:.08em}
+h1 svg {width:52px;height:40px}
+header nav,.bar {display:flex;padding:4px;gap:3px;border:1px solid var(--line);border-radius:12px}
+header nav {background:#f1f1ec}
+header nav button {font-weight:600;letter-spacing:.09em;padding:0 27px}
+.tools {display:flex;gap:6px;align-items:center;justify-self:end}
+.tools button {color:#314f49}
+#screen {padding:0;width:38px}
+#screen svg:last-child,:fullscreen #screen svg:first-child {display:none}
+:fullscreen #screen svg:last-child {display:block}
+main {position:relative;flex:1;min-height:0;overflow:hidden;background:#efeee8;user-select:none}
+canvas {width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+canvas:active {cursor:grabbing}
+.title {position:absolute;top:24px;left:var(--pad);pointer-events:none;text-shadow:0 0 5px var(--paper),0 0 12px var(--paper)}
+h2 {margin:0;display:flex;align-items:center;gap:13px;font:700 26px/1.4 SimSun,serif;letter-spacing:.08em}
+#number {font:500 15px/1.1 Consolas,monospace;letter-spacing:0;color:var(--gold);border-right:1px solid #a06d3b77;padding-right:13px}
+#note {font-size:13px;color:#455b54;margin:5px 0}
+#windowTools,#wings,#shots {display:flex;align-items:center;pointer-events:auto;gap:3px}
+#windowTools {margin-top:8px}
+#shots {border-left:1px solid var(--line);margin-left:5px;padding-left:8px}
+#windowTools button {height:33px;padding:0 10px;font-size:13px}
+#slideWindow {pointer-events:auto;font:600 13px "Microsoft YaHei",sans-serif;letter-spacing:.01em;height:32px;border:1px solid var(--ink);margin-left:auto}
+#slideWindow:hover {background:var(--ink);color:white}
+#mark {pointer-events:auto;font:500 13px "Microsoft YaHei",sans-serif;height:30px;padding:0 9px;border:1px solid var(--line);gap:5px}
+#mark svg {width:16px;height:16px}
+#legend {display:flex;gap:13px;font-size:12px;margin-top:4px}
+#legend span::before {content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--tint);border-radius:2px}
+#north {position:absolute;top:18px;right:var(--pad);width:70px;height:70px;stroke-width:1.25;pointer-events:none}
+#north text {font:600 12px system-ui;stroke:none;fill:currentColor}
+#needle {transform-origin:36px 36px}
+#needle text {transform-origin:36px 7px}
+.bar {position:absolute;background:#fffef9f5;box-shadow:0 3px 15px #3038320c,0 1px 2px #353e3509}
+#levels,#zoom {flex-direction:column;top:50%;transform:translateY(-50%);left:var(--pad)}
+#levels button {height:45px;padding:0 14px}
+#levels button:hover:not([aria-pressed=true]) {background:#e5ece5}
+#zoom {left:auto;right:var(--pad)}
+#zoom button {width:36px;height:36px;padding:0}
+#views {bottom:24px;left:50%;transform:translateX(-50%);gap:4px;padding:6px}
+#views button {height:43px;padding:0 clamp(11px,1.1vw,20px)}
+#views svg {width:22px;height:22px}
+#views .divider {width:1px;margin:6px 2px;background:var(--line)}
+.help,#scale {position:absolute;bottom:41px;color:var(--muted);font-size:12px;pointer-events:none;text-shadow:0 0 5px white}
+.help {left:var(--pad)}
+#viewport.close ~ .title,#viewport.close ~ .help {background:#fcfbf7eb;border-radius:8px;padding:7px 12px}
+#viewport.detail ~ .title {background:#fcfbf7f0;border-radius:10px;padding:10px 15px}
+#viewport.detail ~ .help,#viewport.detail ~ #scale {display:none}
+@media(min-width:811px) and (min-height:571px) and (max-height:665px){
+  #viewport.detail ~ .title {top:12px;padding:6px 10px}
+  #viewport.detail ~ .title #note {display:none}
+  #viewport.detail ~ #levels button {height:39px}
+}
+#viewport.close ~ .title #note {margin:1px 0 0}
+#viewport.close ~ #north {background:#fcfbf7eb;border-radius:50%}
+#scale {right:var(--pad);border:1px solid currentColor;border-width:0 1px 1px;padding-bottom:11px;text-align:center;font:13px/1 Consolas,monospace;height:6px;white-space:nowrap}
+#scale span {position:relative;top:-16px}
+#busy {position:absolute;inset:0;display:grid;place-items:center;background:#efeee8de;text-align:center;padding:12px}
+#busy::before {content:"";position:absolute;top:calc(50% - 57px);width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ink);animation:spin .8s linear infinite}
+#busy.failed::before {display:none}
+@keyframes spin {to {transform:rotate(360deg)}}
+[hidden] {display:none !important}
+@media(max-width:1460px){.help {display:none}}
+@media(max-width:1090px){#views button {padding:0 10px}#scale {display:none}}
+@media(max-width:930px){
+  #scale {display:none}
+  h1 {font-size:15px;gap:8px;letter-spacing:0}
+  h1 svg {width:40px}
+  header nav button {padding:0 15px}
+  #views button {padding:0 8px;gap:5px}
+  #levels button {height:39px;padding:0 9px}
+}
+@media(max-width:810px) and (min-height:571px),(max-width:740px) and (orientation:portrait){
+  header {grid-template-columns:1fr auto;gap:6px;padding:7px var(--pad) 11px}
+  header nav {grid-row:2;grid-column:1 / 3}
+  header nav button {flex:1;height:34px}
+  .tools {gap:2px}
+  #home {padding:0 6px}
+  h1 {font-size:16px}
+  .title {top:16px}
+  h2 {font-size:21px}
+  #note {font-size:12px;max-width:calc(100vw - 107px)}
+  #north {width:52px;height:52px;top:14px}
+  #zoom {display:none}
+  #levels,#views {flex-direction:row;left:var(--pad);right:var(--pad);transform:none;top:auto;gap:1px}
+  #views {bottom:max(11px,env(safe-area-inset-bottom));padding:4px}
+  #views .divider {display:none}
+  #levels {bottom:max(84px,calc(env(safe-area-inset-bottom) + 73px))}
+  #levels button,#views button {flex:1;font-size:13px;padding:0;height:35px}
+  #views button {flex-direction:column;height:53px;gap:3px;font-size:12px}
+  #views [data-view="rooms"] {flex:1.5;min-width:52px}
+  #views svg {width:20px;height:20px}
+  #viewport.detail ~ .title {padding:7px 9px}
+  #viewport.detail ~ .title #note {display:none}
+  #windowTools {margin-top:5px}
+  #windowTools button {font-size:12px;height:31px;padding:0 6px}
+  #shots {margin-left:3px;padding-left:5px}
+}
+@media(max-height:570px) and (orientation:landscape){
+  header {padding:4px 12px;gap:2px}
+  h1 {font-size:14px;gap:5px}
+  h1 svg {width:32px}
+  header nav {padding:2px}
+  header nav button,#home,#screen {font-size:13px;height:32px;padding:0 9px}
+  #note,#zoom,#scale,.help {display:none}
+  .title {top:9px;left:12px}
+  h2 {font-size:17px;gap:6px}
+  #number {font-size:12px;padding-right:6px}
+  #north {width:48px;height:48px;top:7px;right:12px}
+  #levels {left:12px}
+  #levels button {height:clamp(24px,8vh,34px);font-size:12px;padding:0 9px}
+  #views {bottom:7px;gap:2px;padding:3px}
+  #views button {font-size:12px;height:32px;padding:0 10px;gap:5px}
+  #views svg {width:17px;height:17px}
+  #windowTools {margin:0}
+  #windowTools button {height:28px;font-size:12px;padding:0 5px}
+  #viewport.detail ~ .title {padding:3px 6px}
+  #viewport.detail ~ .title h2 {display:none}
+  #viewport.detail.window ~ .title {display:flex;gap:6px;align-items:center;flex-direction:row-reverse}
+  #viewport.detail.window ~ .title h2 {display:flex}
+  #viewport.detail.window ~ .title h2 span {display:none}
+  #slideWindow {height:28px;font-size:12px;padding:0 8px}
+}
+@media(max-width:707px) and (max-height:570px) and (orientation:landscape){
+  h1 {font-size:0}
+  #views svg {display:none}
+  #views button {padding:0 5px}
+}
+@media(max-width:425px){#views button {font-size:11px}}
+@media(max-width:365px) and (orientation:portrait){h1 {font-size:14px}h1 svg {width:28px}#home span {display:none}}
+@media(max-width:365px){h2 {font-size:18px;gap:7px}#mark {padding:0 7px}#number {padding-right:7px}}
+@media(max-width:365px){#windowTools button {padding:0 4px}#shots {margin-left:2px;padding-left:3px}#slideWindow {padding:0 7px}}
+</style>
+<header>
+  <h1><svg viewBox="0 0 56 40" aria-hidden="true">
+    <path d="M2 6 29 2l25 4-4 3H6zM6 12h44M8 13v21h40V13M14 13v21M42 13v21M4 37h48M19 34v-7h18v7M28 27v7"/>
+    <path stroke="#af7a44" d="M18 15v9m4-9v9m4-9v9m4-9v9m4-9v9m4-9v9"/>
+  </svg>玉林市育辉高级中学</h1>
+  <nav aria-label="选择书院">
+    <button data-school="Boya" aria-pressed="true">博雅书院</button>
+    <button data-school="Chengyi" aria-pressed="false">诚意书院</button>
+  </nav>
+  <div class="tools">
+    <button id="home" title="恢复完整鸟瞰" aria-label="恢复完整鸟瞰"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></svg><span>复位</span></button>
+    <button id="screen" title="全屏切换" aria-label="全屏切换">
+      <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <canvas id="viewport" aria-label="书院三维模型，拖动旋转，右键平移，滚轮缩放，双击聚焦"></canvas>
+  <section class="title" aria-live="polite"><h2><span id="number"></span><span id="title"></span>
+    <button id="mark" aria-pressed="false" aria-label="显示或隐藏标注" hidden><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 15V9h8v6z"/></svg>标注</button>
+  </h2><p id="note"></p>
+  <div id="windowTools" hidden>
+    <div id="wings" role="group" aria-label="查看首层正中的教室">
+      <button data-wing="south">南翼</button><button data-wing="north">北翼</button>
+    </div>
+  </div>
+  <div id="legend" hidden><span style="--tint:#1a83f4">门洞</span><span style="--tint:#ef4843">大台阶</span><span style="--tint:#eab300">通道</span></div></section>
+  <svg id="north" viewBox="0 0 72 72" aria-label="指北针">
+    <circle cx="36" cy="36" r="21" stroke-opacity=".31" fill="#fffef9" fill-opacity=".6"/>
+    <g id="needle">
+      <path d="M36 20 30 44 36 39Z" fill="currentColor"/><path d="M36 20 42 44 36 39Z" fill="#fffefa"/>
+      <path d="M15 36h4m34 0h4M36 53v4" stroke-opacity=".6"/>
+      <text x="36" y="11" text-anchor="middle">N</text>
+    </g>
+  </svg>
+  <nav class="bar" id="levels" aria-label="保留所选楼层及下方各层">
+    <button data-level="5" title="显示完整建筑">全楼</button>
+    <button data-level="4" title="移除屋顶">四层</button>
+    <button data-level="3" title="显示一至三层">三层</button>
+    <button data-level="2" title="显示一、二层">二层</button>
+    <button data-level="1" title="仅显示首层和场地">首层</button>
+  </nav>
+  <div class="bar" id="zoom">
+    <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div class="help">拖动旋转　右键平移　滚轮缩放　双击聚焦</div>
+  <div id="scale" hidden><span></span></div>
+  <nav class="bar" id="views" aria-label="选择视角">
+    <button data-view="overview"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM3 8v9l9 5 9-5V8M12 12v10M7 4.5l10 5"/></svg>鸟瞰</button>
+    <button data-view="plan"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 9h8v6H8zM3 8h5m8 8h5m-8-13v6m-3 6v6"/></svg>俯视</button>
+    <button data-view="rooms" title="查看首层正中的南、北两间教室" aria-label="首层南北教室"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM4 8h16M4 16h16M8 4v4m8-4v4M8 16v4m8-4v4"/><path d="M11 5.5h2M11 18.5h2"/></svg>首层教室</button>
+    <button data-view="west"><svg viewBox="0 0 24 24"><path d="M2 5h20M4 5v14h16V5M2 19h20M4 10h16M4 14h16M8 5v14m8-14v14"/></svg>西侧</button>
+    <button data-view="court"><svg viewBox="0 0 24 24"><path d="M2 19V4l5 3h10l5-3v15l-5-3H7ZM7 7v9m10-9v9M2 11h5l10 0h5M12 16V7M8 20h8"/></svg>中庭</button>
+    <button data-view="passage"><svg viewBox="0 0 24 24"><path d="M3 21V3h18v18M3 3l6 5h6l6-5M9 8v8l-6 5m12-13v8l6 5M9 16h6m-9 2V6m12 12V6"/></svg>走廊</button>
+    <button data-view="classroom"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4m-4 0h8M6 12l4-4 3 3 4-4m-2 7h3"/></svg>教室</button>
+    <span class="divider context" aria-hidden="true"></span>
+    <button class="context" data-view="D16" title="南望连廊" aria-label="南望连廊"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 12h20M4 7v13M20 7v13M8 7v5m4-5v5m4-5v5M4 18q8-10 16 0"/></svg>连廊</button>
+    <button class="context" data-view="Steps" title="西侧台阶" aria-label="西侧台阶"><svg viewBox="0 0 24 24"><path d="M2 20h5v-5h5v-5h5V5h5M4 13V5h8M4 5l5 5"/></svg>台阶</button>
+  </nav>
+  <div id="busy" role="status">正在载入三维模型…</div>
+</main>
+<script id="Boya" type="application/octet-stream">__Boya__</script>
+<script id="Chengyi" type="application/octet-stream">__Chengyi__</script>
+<script id="Context" type="application/octet-stream">__Context__</script>
+<script>__APP__</script>
+</html>

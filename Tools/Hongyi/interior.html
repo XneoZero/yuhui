@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>弘毅楼 · 中厅挑空与两翼走廊</title>
+<style>
+  @page { size: 1600px 1200px; margin: 0 }
+  * { box-sizing: border-box }
+  :root {
+    --ink: #152f34;
+    --teal: #0a736e;
+    --soft: #526867;
+    --line: #b9c4be;
+    --paper: #f7f5ee;
+  }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-variant-numeric: tabular-nums;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  main { width: 1600px; height: 1200px; padding: 0 48px; margin: auto }
+  header { display: flex; align-items: center; height: 106px; border-bottom: 2px solid var(--ink) }
+  h1 { font: bold 55px/1.1 "STZhongsong", "SimSun", serif; margin: 0; letter-spacing: 6px }
+  .title { font-size: 24px; letter-spacing: 4px; border-left: 1px solid var(--line); padding-left: 27px; margin-left: 22px }
+  .school { margin-left: auto; text-align: right; font-size: 19px; letter-spacing: 2px }
+  .school small { display: block; font-size: 15px; letter-spacing: 1px; color: var(--soft); margin-top: 7px }
+  section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 18px }
+  .atrium { grid-template-columns: repeat(2, 1fr); margin-top: 22px }
+  .wing { margin-top: 16px; padding-top: 17px; border-top: 1px solid var(--line) }
+  figure { margin: 0 }
+  img { display: block; width: 100%; height: 246px; object-fit: cover }
+  .atrium img { height: 420px }
+  .wing img { height: 224px }
+  .wing .plan { object-fit: contain; background: #ebeae8 }
+  figcaption { display: flex; align-items: baseline; gap: 12px; font-size: 19px; line-height: 28px; font-weight: 600; padding-top: 8px }
+  b { color: var(--teal); font: 600 17px/1 "Segoe UI", sans-serif; letter-spacing: 1px }
+  .sub { margin-left: auto; font-size: 16px; font-weight: 400; color: var(--soft) }
+  .profile svg { display: block; width: 100%; height: 246px; background: #edf0e9 }
+  svg text { fill: var(--ink); font-size: 16px }
+  svg .level { font: 600 17px "Segoe UI", sans-serif; text-anchor: end }
+  svg .height { fill: var(--teal); font: 600 26px "Segoe UI", sans-serif; text-anchor: middle }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>弘毅楼</h1>
+    <div class="title">中厅挑空与两翼走廊</div>
+    <div class="school">玉林市育辉高级中学<small>图号对应 Blender 时间轴帧号</small></div>
+  </header>
+  <section class="atrium" aria-label="从一楼与二楼看中厅">
+    <figure>
+      <img src="../../Preview/Hongyi/oblique.jpg" alt="从二楼回廊越过栏杆，俯看一楼校徽墙与中厅地面">
+      <figcaption><b>25</b>二楼回廊俯看一楼<span class="sub">二楼南侧不设走廊</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/lobby.jpg" alt="站在一楼门厅看校徽，木格栅墙延伸至三楼楼板下方">
+      <figcaption><b>12</b>一楼仰看校徽墙<span class="sub">木格栅从一楼地面延伸至三楼板底</span></figcaption>
+    </figure>
+  </section>
+  <section aria-label="中厅剖面与校徽墙后的通道">
+    <figure>
+      <img src="../../Preview/Hongyi/section.jpg" alt="切开上部楼层后，中厅南侧直接通高">
+      <figcaption><b>29</b>中厅剖开鸟瞰<span class="sub">东西两端为开敞平台</span></figcaption>
+    </figure>
+    <figure class="profile">
+      <svg viewBox="0 0 488 246" role="img" aria-label="中厅剖面示意，首层地面高零点七八米，二楼回廊高七点五米，三楼板底高十一点二二米，中厅通高约十点四四米">
+        <defs>
+          <g id="guard" stroke="#59716e" stroke-width="1.6" fill="none">
+            <path d="M0 0V-20H-8V0M-4 0V-20"/>
+          </g>
+        </defs>
+        <path d="M94 40H241V218H94Z" fill="#d9e9e3"/>
+        <path d="M18 35H317M18 101.5H94M241 101.5H317M18 220.5H317" stroke="#243f41" stroke-width="6"/>
+        <use href="#guard" x="93" y="98.5"/>
+        <use href="#guard" transform="translate(242 98.5) scale(-1 1)"/>
+        <g stroke="#869b94" stroke-width="1.2" fill="none">
+          <path d="M314 32L329 25H470M314 38L329 52H470M314 99H470M314 218H470"/>
+        </g>
+        <g transform="translate(0 -4)">
+          <text x="333" y="25">三楼</text><text class="level" x="470" y="25">+11.50</text>
+          <text x="333" y="52">板底</text><text class="level" x="470" y="52">+11.22</text>
+          <text x="333" y="99">二楼</text><text class="level" x="470" y="99">+7.50</text>
+          <text x="333" y="218">一楼</text><text class="level" x="470" y="218">+0.78</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="50" y="84">回廊</text>
+          <text x="284" y="84">回廊</text>
+          <text x="167" y="116" style="fill:#0a736e">中厅通高约</text>
+          <text class="height" x="167" y="147">10.44 m</text>
+        </g>
+        <path d="M167 43V91M162 51L167 43L172 51M167 160V212M162 204L167 212L172 204" stroke="#0a736e" stroke-width="1.8" fill="none"/>
+      </svg>
+      <figcaption>中厅剖面示意<span class="sub">标高为模型估值，单位为米</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/behind.jpg" alt="从中庭一侧看校徽墙后方留出的通行空间">
+      <figcaption><b>33</b>校徽墙后方通道<span class="sub">临中庭一侧</span></figcaption>
+    </figure>
+  </section>
+  <section class="wing" aria-label="东翼教室、门前走廊和两端敞开的通廊">
+    <figure>
+      <img class="plan" src="../../Preview/Hongyi/pair.jpg" alt="南翼两端对称折返梯">
+      <figcaption><b>34</b>南翼双梯俯视<span class="sub">首跑向南，折返向北</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/eastHall.jpg" alt="沿东侧教室门前的走廊看向端部通廊">
+      <figcaption><b>32</b>教室门前走廊<span class="sub">两翼教室靠外，走廊临中庭</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/east.jpg" alt="弘毅楼东立面正投影，东侧外楼梯已移除">
+      <figcaption><b>06</b>东立面<span class="sub">已移除外楼梯</span></figcaption>
+    </figure>
+  </section>
+</main>
+</body>
+</html>

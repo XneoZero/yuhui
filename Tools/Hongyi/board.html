@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>弘毅楼 · 多视角模型图集</title>
+<style>
+  @page { size: 1600px 1200px; margin: 0 }
+  * { box-sizing: border-box }
+  :root {
+    --ink: #152f34;
+    --teal: #0a736e;
+    --soft: #526867;
+    --line: #b9c4be;
+    --paper: #f7f5ee;
+  }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-variant-numeric: tabular-nums;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  main { width: 1600px; height: 1200px; padding: 0 48px; margin: auto }
+  header { display: flex; align-items: center; height: 106px; border-bottom: 2px solid var(--ink) }
+  h1 { font: bold 55px/1.1 "STZhongsong", "SimSun", serif; margin: 0; letter-spacing: 6px }
+  .title { font-size: 24px; letter-spacing: 4px; border-left: 1px solid var(--line); padding-left: 27px; margin-left: 22px }
+  .school { margin-left: auto; text-align: right; font-size: 19px; letter-spacing: 2px }
+  .school small { display: block; font-size: 15px; letter-spacing: 1px; color: var(--soft); margin-top: 7px }
+  section { display: grid; gap: 20px; margin-top: 22px }
+  .main-view { grid-template-columns: 800px 680px; gap: 24px; height: 500px }
+  .walk { grid-template-columns: repeat(3, 1fr) }
+  .orthos { grid-template-columns: repeat(4, 1fr); margin-top: 20px; padding-top: 19px; border-top: 1px solid var(--line) }
+  figure { position: relative; margin: 0 }
+  img { display: block; width: 100%; object-fit: cover; object-position: center }
+  .hero img { height: 500px; object-fit: contain }
+  .cut img { height: 246px }
+  .walk img { height: 247px }
+  .orthos img { height: 162px }
+  figcaption { display: flex; align-items: baseline; gap: 12px; font-size: 19px; line-height: 28px; font-weight: 600; padding-top: 9px }
+  .main-view figcaption { position: absolute; top: 15px; left: 20px; padding: 0 }
+  b { color: var(--teal); font: 600 17px/1 "Segoe UI", sans-serif; letter-spacing: 1px }
+  .sub { margin-left: auto; font-size: 16px; font-weight: 400; color: var(--soft) }
+  .profile { padding-top: 18px }
+  h2 { margin: 0; font-size: 25px; line-height: 36px; font-weight: 600; letter-spacing: 1px }
+  .profile svg { display: block; width: 100%; height: 135px; margin-top: 4px }
+  svg text { fill: var(--ink); font-size: 17px; text-anchor: middle }
+  .specs { border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline }
+  .specs span { color: var(--soft); font-size: 16px }
+  .specs strong { color: var(--teal); font: 600 26px/1.15 "Segoe UI", sans-serif; margin-left: 7px }
+  .specs small { font-size: 14px; color: var(--soft) }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>弘毅楼</h1>
+    <div class="title">多视角模型图集</div>
+    <div class="school">玉林市育辉高级中学<small>图号对应 Blender 时间轴帧号</small></div>
+  </header>
+  <section class="main-view" aria-label="楼体与首层剖面">
+    <figure class="hero">
+      <img src="../../Preview/Hongyi/hero.jpg" alt="弘毅楼东南鸟瞰，可见南侧主入口、东侧架空层和中央天井">
+      <figcaption><b>01</b>东南鸟瞰</figcaption>
+    </figure>
+    <div>
+      <figure class="cut">
+        <img src="../../Preview/Hongyi/cut.jpg" alt="从东侧剖看首层，左侧为南门台阶，右侧为中庭">
+        <figcaption><b>17</b>首层剖视</figcaption>
+      </figure>
+      <div class="profile">
+        <h2>门厅内地面平整，出玻璃门后缓降至中庭</h2>
+        <svg viewBox="0 0 680 135" role="img" aria-label="由南向北，门厅地面水平，缓坡从中庭侧玻璃门外起坡，在中庭接平">
+          <defs>
+            <pattern id="soil" width="9" height="9" patternUnits="userSpaceOnUse">
+              <path d="M0 9L9 0" stroke="#b6c5bf" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <path d="M10 75H270L535 99H670V113H535L270 89H10Z" fill="url(#soil)"/>
+          <path d="M10 75H270M535 99H670" fill="none" stroke="#152f34" stroke-width="3"/>
+          <path d="M270 75H535V99" stroke="#91a5a0" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+          <path d="M263 36H270V75H263Z" fill="#c8dfdd" stroke="#152f34" stroke-width="1.6"/>
+          <path d="M270 75L535 99" stroke="#0a736e" stroke-width="4"/>
+          <g fill="#0a736e"><circle cx="270" cy="75" r="4.5"/><circle cx="535" cy="99" r="4.5"/></g>
+          <g stroke="#0a736e" stroke-width="1.6" fill="none">
+            <path d="M346 52L464 62L453 55M464 62L452 66"/>
+          </g>
+          <text x="108" y="55">南侧门厅</text>
+          <text x="267" y="24">玻璃门</text>
+          <text x="408" y="38" style="fill:#0a736e">向北下坡</text>
+          <text x="603" y="79">中庭</text>
+        </svg>
+        <div class="specs">
+          <span>水平距离<strong>11.8 m</strong></span>
+          <span>高差<strong>0.762 m</strong></span>
+          <span>坡度约<strong>6.46%</strong></span>
+          <small>尺寸为模型估值</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="walk" aria-label="从门厅到中庭">
+    <figure>
+      <img src="../../Preview/Hongyi/hall.jpg" alt="从大厅内回望南入口，室内地砖保持水平">
+      <figcaption><b>13</b>门厅内回望南入口<span class="sub">室内平地</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/door.jpg" alt="从校徽墙旁穿过玻璃门看向中庭">
+      <figcaption><b>14</b>透过玻璃门望向中庭<span class="sub">门外起坡</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/B3.jpg" alt="中庭一侧沿玻璃门向西看，左侧为门厅，右侧为树池">
+      <figcaption><b>16</b>沿玻璃门向西看<span class="sub">中庭缓坡</span></figcaption>
+    </figure>
+  </section>
+  <section class="orthos" aria-label="四向正投影">
+    <figure>
+      <img src="../../Preview/Hongyi/south.jpg" alt="南立面正投影">
+      <figcaption><b>05</b>南立面<span class="sub">主入口</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/east.jpg" alt="东立面正投影">
+      <figcaption><b>06</b>东立面<span class="sub">朝博雅书院</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/north.jpg" alt="北立面正投影">
+      <figcaption><b>07</b>北立面<span class="sub">朝图书馆</span></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/west.jpg" alt="西立面正投影">
+      <figcaption><b>08</b>西立面<span class="sub">朝诚意书院</span></figcaption>
+    </figure>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>弘毅楼 · 三至五层平面与南立面</title>
+<style>
+*{box-sizing:border-box}
+body{width:1600px;height:1200px;margin:0 auto;padding:0 48px;background:#f7f6f0;color:#17383a;
+  font:19px/1.45 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,figcaption,footer,.legend{display:flex;align-items:center;gap:20px}
+header{height:104px;border-bottom:2px solid #1a3939;margin-bottom:18px}
+h1{font:700 51px/1.2 SimSun,serif;letter-spacing:5px;margin:0}
+header>span{font-size:25px;padding-left:24px;border-left:1px solid #b5c5c1;letter-spacing:3px}
+.legend{margin-left:auto;gap:26px;font-size:18px}
+.legend span:before{height:15px;width:15px;display:inline-block;background:var(--c);content:"";margin-right:9px;border-radius:3px}
+main{display:grid;grid-template-columns:932px 550px;gap:22px}
+figure{margin:0}
+.plan{height:960px;position:relative;overflow:hidden;background:#ebeae8}
+.plan img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1488px;
+  mask-image:linear-gradient(to bottom,transparent,#000 2.3%,#000 97.7%,transparent)}
+.plan svg{position:relative;display:block}
+svg text{fill:#17383a;text-anchor:middle;font-size:18px;font-weight:600;paint-order:stroke;stroke:#fbfaf7;stroke-width:4;stroke-linejoin:round}
+svg .title{font-size:21px;letter-spacing:2px}
+svg .key{stroke:none;fill:white;font-size:17px;font-weight:600}
+svg .scale{font:16px Arial,sans-serif;stroke-width:3}
+aside{display:grid;grid-template-rows:345px 306px 279px;gap:15px}
+aside img{width:100%;height:calc(100% - 46px);display:block;object-fit:cover}
+figcaption{height:46px;font-size:19px;font-weight:600;gap:14px}
+figcaption b{color:#09756b;font:600 19px Consolas,monospace}
+figcaption small{font-size:17px;font-weight:400;color:#516a68}
+footer{margin-top:16px;border-top:1px solid #aebdb7;height:84px;justify-content:space-between}
+footer b{font-size:23px;color:#0d625c;padding-left:12px}
+footer small{color:#526967;font-size:17px;border-left:1px solid #bdc9c4;padding-left:24px}
+</style>
+<header>
+  <h1>弘毅楼</h1><span>三至五层平面与南立面</span>
+  <div class="legend">
+    <span style="--c:#c9443b">四角平台</span>
+    <span style="--c:#dd8009">南翼教室</span>
+    <span style="--c:#0a8877">临院回廊</span>
+  </div>
+</header>
+<main>
+  <figure class="plan">
+    <img src="../../Preview/Hongyi/upper3.jpg" alt="三层俯视，教室靠外，回廊环绕中庭，四角留出平台与折返楼梯。">
+    <svg viewBox="0 0 932 960" xmlns="http://www.w3.org/2000/svg">
+      <g id="zones"></g>
+      <g id="labels"></g>
+      <text class="title" x="466" y="36">三层俯视　·　北翼</text>
+      <text class="title" x="466" y="444">中　庭</text>
+      <text class="title" x="466" y="943">南翼　·　暂按三间教室布置</text>
+      <g transform="translate(913 9) scale(.88)">
+        <path d="M0 0L11 32 0 26 -11 32Z" fill="#17383a"/>
+        <text y="50" style="font-family:Arial">N</text>
+      </g>
+      <g transform="translate(43 927)">
+        <path d="M0 -7V0H120V-7M60 0V-7" stroke="#17383a" stroke-width="2" fill="none"/>
+        <text class="scale" y="20">0</text>
+        <text class="scale" x="60" y="20">5</text>
+        <text class="scale" x="120" y="20">10 m</text>
+      </g>
+    </svg>
+  </figure>
+  <aside>
+    <figure>
+      <img src="../../Preview/Hongyi/upperSE.jpg" alt="从上方斜看东南角平台与两跑楼梯">
+      <figcaption><b>69</b>东南角平台<small>平台保持开敞，楼板仅在梯井处开洞</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/upperHall.jpg" alt="南翼教室临院回廊">
+      <figcaption><b>70</b>南翼回廊<small>教室门朝中庭，走廊通往两端平台</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../../Preview/Hongyi/filmSouth.jpg" alt="从校门方向看南立面的窗墙及两端竖向遮阳翼">
+      <figcaption><b>71</b>南立面<small>三跨宽窗居中，两端平台外侧设高窗</small></figcaption>
+    </figure>
+  </aside>
+</main>
+<footer>
+  <span>南翼教室开间<b>12.40 m</b></span><span>南北回廊宽<b>3.60 m</b></span>
+  <span>东西回廊宽<b>3.20 m</b></span><small>尺寸为模型估值，南翼教室数量和分隔位置待核对。</small>
+</footer>
+<script>
+// 正交镜头横向覆盖 124 m，图心在校园坐标 (0, 85.75)。
+const s=1488/124, x=u=>466+s*u, y=z=>480+(85.75-z)*s
+function draw(layer,tag,attrs,value){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag)
+  for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val)
+  if(value)node.textContent=value
+  document.getElementById(layer).append(node)
+}
+function shape(points,color,alpha){
+  draw("zones","polygon",{points:points.map(([u,z])=>x(u)+","+y(z)).join(" "),
+    fill:color,"fill-opacity":alpha,stroke:color,"stroke-width":2,"stroke-linejoin":"round"})
+}
+function label(u,z,text){
+  draw("labels","rect",{x:x(u)-31,y:y(z)-16,width:62,height:32,rx:4,fill:"#a9342d"})
+  draw("labels","text",{x:x(u),y:y(z)+6,class:"key"},text)
+}
+for(const side of [-1,1]){
+  function platform(points){
+    shape(points.map(([u,z])=>[u*side,z]),"#c9443b",.155)
+  }
+  platform([[19.84,121.15],[36.15,121.15],[36.15,106.5],[24.95,106.5],[24.95,110.1],[19.84,110.1]])
+  platform([[18.6,50.35],[36.15,50.35],[36.15,72],[24.95,72],[24.95,68.4],[18.6,68.4]])
+  label(side*31.8,115.5,side<0?"西北":"东北")
+  label(side*32.1,59.2,side<0?"西南":"东南")
+}
+for(const center of [-12.4,0,12.4]){
+  shape([[center-6.2,50.35],[center+6.2,50.35],[center+6.2,68.4],[center-6.2,68.4]],"#dd8009",.15)
+}
+function box(a,b,south,north){
+  return "M"+x(a)+" "+y(north)+"H"+x(b)+"V"+y(south)+"H"+x(a)+"Z"
+}
+draw("zones","path",{d:box(-24.95,24.95,68.4,110.1)+box(-21.75,21.75,72,106.5),
+  "fill-rule":"evenodd",fill:"#0a8877","fill-opacity":.17,stroke:"#0a8877","stroke-width":2})
+for(const [u,z,name] of [[0,108.3,"北 廊"],[0,70.2,"南 廊"],[-23.35,90.15,"西"],[23.35,90.15,"东"],[-23.35,88.35,"廊"],[23.35,88.35,"廊"]]){
+  draw("labels","text",{x:x(u),y:y(z)+6},name)
+}
+</script>
+</html>

@@ -1,0 +1,12 @@
+* text=auto
+*.cs text eol=lf
+*.py text eol=lf
+*.unity text eol=lf
+*.meta text eol=lf
+*.mat text eol=lf
+*.prefab text eol=lf
+*.png binary
+*.jpg binary
+*.blend binary
+*.glb binary
+*.fbx binary

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hans" data-mode="__MODE__">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>行健体艺馆 · __SUBTITLE__</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color:#2b393a;background:#edeeeb;font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 50% 42%,#fbfbf9,#e8eae7)}
+header,footer,aside,nav,button,a{display:flex;align-items:center}
+header{gap:14px;padding:clamp(15px,3vh,34px) 3.15vw 0}
+header>svg{width:37px;color:#9a5934}
+h1{font-size:23px;font-weight:650;letter-spacing:.06em;margin:0;white-space:nowrap}
+header span{border-left:1px solid #bfc5be;padding-left:16px;letter-spacing:.09em;color:#62716f;font-size:13px;margin-right:auto}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;justify-content:center;white-space:nowrap;user-select:none}
+button{background:transparent;border:0;border-radius:9px;min-height:39px;padding:0 clamp(10px,1.28vw,20px);transition:background .15s}
+button:hover,a:hover{background:#edf0ee}
+button:focus-visible,a:focus-visible{outline:3px solid #ac673b;outline-offset:2px}
+button[aria-pressed=true]{background:#283e3e;color:white}
+header button,a{border-radius:10px;gap:9px;border:1px solid #c4cbc5;background:#ffffff73;padding:10px 15px;font-size:13px;font-weight:550}
+header button[aria-pressed=true] .off,header button[aria-pressed=false] .on{display:none}
+svg{flex:none;width:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;min-height:0}
+canvas,img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+canvas{cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+aside{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);max-width:96%;padding:5px 6px 5px 14px;gap:12px;color:#fff;background:#233633ed;border-radius:12px;box-shadow:0 4px 12px #23363318}
+aside::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff9463;flex:none}
+aside span{overflow-wrap:anywhere}
+aside button{padding:0 6px;min-height:30px}
+aside button:hover{background:#ffffff24}
+footer{flex-direction:column;padding:0 10px max(env(safe-area-inset-bottom),clamp(10px,2.5vh,30px))}
+nav{padding:6px;gap:2px;border:1px solid #d4d9d3;border-radius:15px;background:#fffffff0;box-shadow:0 4px 18px #2336330e}
+nav i{width:1px;height:21px;background:#d4d9d3;margin:0 5px}
+#reset{gap:6px}
+[data-view^="level"]{order:-2}
+[data-mode="exterior"] [data-view^="level"]{display:none}
+p{margin:14px 0 0;font-size:12px;letter-spacing:.05em;color:#5e6a67;text-align:center}
+footer p{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;row-gap:3px}
+footer p button{font-weight:600;color:#2c5754;min-height:22px;padding:0 7px;gap:4px}
+footer p svg{width:15px}
+footer .door-views{display:inline-flex;gap:3px}
+footer .door-views button{padding-inline:9px}
+nav[hidden]+p button{display:none}
+nav[hidden]+p{margin:0}
+@media(max-width:760px){
+ header{gap:8px;padding:15px 14px 0}
+ header span{display:none}
+ header>svg{width:29px}
+ h1{font-size:19px;margin-right:auto}
+ header button,a{padding:8px 10px;gap:6px}
+ nav{padding:4px;gap:0;border-radius:12px}
+ nav i{margin:0 2px}
+ nav button{font-size:13px;padding:0 10px;min-height:40px;border-radius:7px;min-width:39px}
+ nav button span{display:none}
+ p{margin-top:10px}
+ aside{width:max-content;font-size:13px}
+}
+@media(max-width:535px){
+ [data-mode="exterior"] nav{display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ [data-mode="exterior"] nav i{display:none}
+ [data-mode="exterior"] nav button{padding:0;min-width:0}
+ [data-mode="exterior"] nav #reset{grid-area:1/5}
+ [data-mode="exterior"] nav button span{display:inline}
+}
+@media(min-width:761px) and (max-width:1000px){
+ [data-mode="inside"] nav button{padding-inline:clamp(3px,4vw - 28px,10px)}
+}
+@media(max-width:680px){
+ /* 首行五个按钮，次行七个视角。 */
+ [data-mode="inside"] nav{display:grid;width:100%;grid-template-columns:repeat(35,minmax(0,1fr));gap:1px}
+ [data-mode="inside"] nav i{display:none}
+ [data-mode="inside"] nav button{min-width:0;grid-column:span 5;padding:0}
+ [data-mode="inside"] nav button[data-view^="level"]{grid-column:span 7}
+ [data-mode="inside"] nav button[data-view^="entry"],
+ [data-mode="inside"] nav #reset{order:-1;grid-column:span 7}
+ [data-mode="inside"] nav #reset span{display:inline}
+}
+@media(min-width:475px) and (max-width:680px){
+ [data-mode="inside"] nav button span{display:inline}
+}
+@media(max-height:510px){
+ header{padding-top:6px}
+ h1{font-size:18px}
+ header button,a{padding:6px 10px}
+ footer{padding-bottom:5px}
+ nav{padding:3px}
+ nav button,header button{min-height:32px}
+ p{margin-top:4px}
+}
+@media(max-width:450px){
+ header{gap:6px;padding-inline:10px}
+ h1{font-size:17px}
+ header button,a{padding-inline:8px;gap:4px}
+ a b{display:none}
+}
+@media(max-width:394px){
+ header{gap:5px;padding-inline:8px}
+ header>svg{display:none}
+ header button,a{padding-inline:6px}
+}
+@media(max-width:339px){
+ header button svg{display:none}
+}
+</style>
+<header>
+  <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 10 17 4l17 5v17l-15 6-17-5zM2 10l17 5 15-6M19 15v17M6 15v8m4-7v8m4-7v8m9-7v8m4-10v8m4-9v8"/></svg>
+  <h1>行健体艺馆</h1><span>__SUBTITLE__</span>
+  <button id="stand" hidden aria-pressed="true" aria-label="显示高看台" title="隐藏看台">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g class="on"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></g>
+      <path class="off" d="M3 3l18 18M9.7 5.1Q16 3.6 22 12l-2.8 3.4m-3.4 2.8Q9 22 2 12l3.2-3.9"/>
+    </svg>看台
+  </button>
+  <button id="links" hidden aria-pressed="true" aria-label="显示连廊" title="隐藏连廊">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g class="on"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></g>
+      <path class="off" d="M3 3l18 18M9.7 5.1Q16 3.6 22 12l-2.8 3.4m-3.4 2.8Q9 22 2 12l3.2-3.9"/>
+    </svg>连廊
+  </button>
+  <a id="download" aria-label="下载 GLB" hidden download="__DOWNLOAD__"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><div><b>下载 </b>GLB</div></a>
+</header>
+<main>
+  <canvas aria-label="行健体艺馆__SUBJECT__三维模型"></canvas>
+  <img id="hero" src="data:image/jpeg;base64,__HERO__" alt="行健体艺馆__SUBJECT__渲染图">
+  <aside hidden><span id="part" aria-live="polite"></span><button id="close" aria-label="取消选中"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></aside>
+</main>
+<footer>
+  <nav aria-label="模型视角" hidden>
+    <button data-view="sw" title="西南鸟瞰">西南<span>鸟瞰</span></button>
+    <button data-view="ne" title="东北鸟瞰">东北<span>鸟瞰</span></button>
+    <button data-view="entry" title="暂时隐藏连廊，查看东北入口和二层连廊门">东北入口</button>
+    <button data-view="entrySE" title="暂时隐藏连廊，查看东南入口和顶棚">东南入口</button>
+    <button data-view="level1" title="沿标高 +1.35 m 水平剖切，上北下南">一层剖面</button>
+    <button data-view="level2" title="沿标高 +6.00 m 水平剖切，上北下南">二层剖面</button>
+    <i></i>
+    <button data-view="south" title="南立面">南<span>立面</span></button>
+    <button data-view="west" title="西立面">西<span>立面</span></button>
+    <button data-view="north" title="北立面">北<span>立面</span></button>
+    <button data-view="east" title="东立面">东<span>立面</span></button>
+    <button data-view="top" title="正俯视，上北下南">俯视</button>
+    <i></i>
+    <button id="reset" title="恢复初始视角和构件显示" aria-label="恢复初始视角和构件显示"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .8 6"/></svg><span>复位</span></button>
+  </nav>
+  <p><span role="status" id="status">正在加载三维模型…</span>
+    <span class="door-views" role="group" aria-label="门口近景">
+      <button data-view="passage" title="一层西侧，看台下通往南侧通道">台下门</button>
+      <button data-view="standDoor" title="二层西侧，看台平台通往二层南廊">看台门</button>
+      <button data-view="northDoor" title="从北侧进入球场">北门</button>
+    </span>
+    <button data-view="links" title="显示全部连廊并移到东侧上空">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>连廊鸟瞰
+    </button>
+  </p>
+</footer>
+<script id="model" type="application/octet-stream">__GLB__</script>
+<script>__APP__</script>
+</html>

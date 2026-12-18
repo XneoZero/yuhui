@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首层改图 · 育辉高级中学</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173f3a;--line:#dce1dc;--paper:#fcfcf9}
+body{margin:0;height:100dvh;background:var(--paper);color:var(--ink);font:14px/1.5 "Microsoft YaHei",sans-serif;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit;accent-color:var(--ink)}
+button{border:0;background:none;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;padding:0 12px;height:37px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+button:hover{background:#e3ece7}
+button:disabled{opacity:.34;pointer-events:none}
+button:focus-visible{outline:2px solid #be883f}
+button[aria-pressed=true],#save{background:var(--ink);color:white}
+#save:hover{background:#286656}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;flex-shrink:0}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:9px 18px;gap:8px;border-bottom:1px solid var(--line)}
+h1{font:700 22px SimSun,serif;letter-spacing:.09em;margin:0}
+#schools,.row,.actions,#colors,.tools{display:flex;align-items:center;gap:5px}
+#schools{padding:3px;border-radius:10px;background:#edf0ed}
+#schools button{padding:0 21px;letter-spacing:.06em}
+.actions{justify-self:end}
+#save{padding:0 15px}
+main{flex:1;display:flex;min-height:0}
+aside{width:151px;border-right:1px solid var(--line);padding:14px 11px;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
+.tools{display:grid;grid-template-columns:1fr 1fr}
+.tools button{flex-direction:column;height:58px;padding:0;font-size:13px;gap:4px;border:1px solid var(--line)}
+.tools svg{width:21px;height:21px}
+#colors{margin:19px 0 10px;justify-content:space-between;gap:1px}
+#colors button{padding:4px;width:29px;height:29px;border:2px solid transparent;border-radius:50%;background:none}
+#colors button[aria-pressed=true]{border-color:var(--swatch)}
+#colors button:after{content:"";width:18px;height:18px;background:var(--swatch);border-radius:50%;flex-shrink:0}
+#size{width:100%;height:25px;margin:0}
+.thickness{display:flex;align-items:center;gap:7px;height:34px}
+.thickness:before,.thickness:after{content:"";width:4px;height:4px;background:var(--ink);border-radius:50%;flex-shrink:0}
+.thickness:after{width:10px;height:10px}
+#size{min-width:0}
+.row{margin-top:15px;padding:11px 0;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row button{padding:0;flex:1;flex-direction:column;gap:2px;height:46px;font-size:12px}
+#undo svg,#redo svg{width:18px;height:18px}
+#redo svg{transform:scaleX(-1)}
+#help{font-size:12px;color:#526860;line-height:1.85;margin:16px 3px}
+#status{font-size:12px;line-height:1.6;color:#63706c;margin:auto 3px 0}
+#stage{position:relative;flex:1;overflow:hidden;min-height:0;min-width:0;background:#e6e9e6;user-select:none}
+#stage img,#drawing{position:absolute;display:block;pointer-events:none}
+#stage img{background:white;box-shadow:0 2px 15px #183a3521}
+#drawing{width:100%;height:100%;inset:0;touch-action:none;pointer-events:auto}
+#entry{position:absolute;border:1px solid var(--ink);background:#fffefa;padding:5px 8px;box-shadow:0 2px 12px #0002;border-radius:5px;z-index:3;width:min(260px,95%);font-size:16px}
+[hidden]{display:none!important}
+#zoom{margin:0 auto 0 0;font:14px/1 Consolas,monospace;min-width:51px}
+.actions button:not(#save){padding:0 7px}
+@media(max-width:860px){
+  header{padding:7px 10px}h1{font-size:18px}#schools button{padding:0 12px}
+  .actions{gap:0}#save{padding:0 11px}
+  aside{width:129px;padding:10px 7px}
+  #colors button{width:27px;height:27px}
+}
+@media(max-width:720px),(max-height:485px){
+  header{grid-template-columns:auto 1fr;padding:6px 8px;gap:4px}
+  h1,#help,#status,.optional{display:none}
+  #save{padding:0 9px}
+  #schools{gap:0;padding:2px}
+  #schools button{padding:0 9px;font-size:13px}
+  button{height:34px}
+  .actions button:not(#save){padding:0 5px}
+  .actions svg{width:17px}
+  #zoom{min-width:40px;font-size:12px}
+  main{flex-direction:column-reverse}
+  aside{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:7px 9px max(7px,env(safe-area-inset-bottom));overflow:visible;border-right:none;border-top:1px solid var(--line)}
+  .tools{grid-column:1/-1;grid-template-columns:repeat(6,1fr);gap:3px}
+  .tools button{height:43px;font-size:12px;gap:0}
+  .tools svg{width:18px;height:18px}
+  .row,#colors{margin:0;border:0;padding:0;gap:2px}
+  .row button{min-width:31px;height:32px}
+  .thickness{gap:3px;margin:0 4px}
+  #size{width:100%;flex:1}
+  #colors button{width:28px;height:28px}
+}
+@media(max-width:380px){
+ #schools button{padding:0 5px;font-size:12px}
+ .actions button:not(#save){padding:0 4px}
+ #save{font-size:12px;gap:3px}
+ #zoom{min-width:32px}
+ aside{gap:4px}
+}
+@media(max-height:485px) and (min-width:650px){
+ aside{grid-template-columns:1fr auto minmax(64px,10vw) auto;gap:9px}
+ .tools{grid-column:1}
+ .tools button{height:32px;flex-direction:row;gap:4px}
+}
+</style>
+<header>
+<h1>首层改图</h1>
+<nav id="schools" aria-label="书院"><button data-school="Boya">博雅书院</button><button data-school="Chengyi">诚意书院</button></nav>
+<div class="actions">
+<button id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="zoom" title="适应画布" aria-label="适应画布">100%</button>
+<button id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="fit" title="显示全图" aria-label="显示全图"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M8 8h8v8H8z"/></svg></button>
+<button id="save" title="导出当前书院完整标注图"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>导出<span class="optional"> PNG</span></span></button>
+</div>
+</header>
+<main>
+<aside>
+<nav class="tools" aria-label="标注工具">
+<button data-tool="pen" title="画笔 P"><svg viewBox="0 0 24 24"><path d="M3 21l1-5 13-13 4 4-13 13zM14 6l4 4M4 16l4 4"/></svg>画笔</button>
+<button data-tool="line" title="直线 L"><svg viewBox="0 0 24 24"><path d="M6 18 18 6"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>直线</button>
+<button data-tool="rect" title="矩形 R"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/></svg>矩形</button>
+<button data-tool="text" title="文字 T"><svg viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></svg>文字</button>
+<button data-tool="erase" title="橡皮 E，只擦除标注"><svg viewBox="0 0 24 24"><path d="M8 20 2 14 14 2l8 8-10 10H8zm-1-11 8 8m-5 3h12"/></svg>橡皮</button>
+<button data-tool="pan" title="平移 H 或按住空格"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>平移</button>
+</nav>
+<div id="colors" aria-label="颜色">
+<button data-color="#de3935" title="红色" aria-label="红色"></button>
+<button data-color="#146de2" title="蓝色" aria-label="蓝色"></button>
+<button data-color="#f2b500" title="黄色" aria-label="黄色"></button>
+<button data-color="#131d22" title="黑色" aria-label="黑色"></button>
+</div>
+<label class="thickness" title="笔宽与字号"><input id="size" type="range" min="1" max="10" value="3" step=".5" aria-label="笔宽与字号"></label>
+<div class="row">
+<button id="undo" title="撤回 Ctrl+Z" aria-label="撤回"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9"/></svg><span class="optional">撤回</span></button>
+<button id="redo" title="重做 Ctrl+Y" aria-label="重做"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9"/></svg><span class="optional">重做</span></button>
+<button id="clear" title="清除当前书院标注，可撤回" aria-label="清空标注"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 7l1 14h10l1-14m-8 3v7m4 0v-7"/></svg><span class="optional">清空</span></button>
+</div>
+<p id="help">滚轮缩放，右键拖动平移。按住 Shift 可画水平线、竖线或正方形。</p>
+<div id="status" role="status">两张图单独保留标注。关闭前请分别导出。</div>
+</aside>
+<section id="stage" aria-label="首层平面图">
+<img id="paper" alt="书院首层图">
+<canvas id="drawing" aria-label="在平面图上标注"></canvas>
+<input type="text" id="entry" placeholder="输入文字，回车确认" aria-label="标注文字" hidden>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const all = css => document.querySelectorAll(css)
+const stage=$("stage"), paper=$("paper"), canvas=$("drawing"), entry=$("entry")
+const W=1120,H=928
+const boards={}
+for (const [id,source] of Object.entries({Boya:"__Boya__",Chengyi:"__Chengyi__"})) {
+  const image=new Image()
+  image.src="data:image/svg+xml;base64,"+source
+  boards[id]={id,image,items:[],pos:0,z:1,dx:0,dy:0}
+}
+let board=boards.Boya, tool="pen", ink="#de3935", current, pending, drag, pinch, space=false
+let scale=1,ox=0,oy=0,dpr=1,frame=0
+const touches=new Map()
+function style(ctx,item){
+  ctx.lineCap="round"
+  ctx.lineJoin="round"
+  ctx.lineWidth=item.width
+  ctx.strokeStyle=ctx.fillStyle=item.color
+  ctx.globalCompositeOperation=item.kind==="erase"?"destination-out":"source-over"
+}
+function paint(ctx,item){
+  if(item.kind==="clear"){ctx.clearRect(0,0,W,H);return}
+  style(ctx,item)
+  const [[x,y],[u,v]=[x,y]]=item.points
+  if(item.kind==="text"){
+    ctx.font="600 "+(10+item.width*2.5)+'px "Microsoft YaHei",sans-serif'
+    ctx.textBaseline="middle"
+    ctx.fillText(item.value,x,y)
+    return
+  }
+  if(item.kind==="rect"){ctx.strokeRect(x,y,u-x,v-y);return}
+  ctx.beginPath()
+  if(item.points.length===1){
+    ctx.arc(x,y,item.width/2,0,Math.PI*2);ctx.fill()
+  } else {
+    ctx.moveTo(x,y)
+    for(let i=1;i<item.points.length;i++)ctx.lineTo(...item.points[i])
+    ctx.stroke()
+  }
+}
+function render(ctx,b,k,x=0,y=0,draft=null){
+  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height)
+  ctx.save()
+  ctx.setTransform(k,0,0,k,x,y)
+  ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip()
+  let i=b.pos
+  while(i>0&&b.items[i-1].kind!=="clear")i--
+  for(;i<b.pos;i++)paint(ctx,b.items[i])
+  if(draft)paint(ctx,draft)
+  ctx.restore()
+}
+function draw(){
+  if(frame)return
+  frame=requestAnimationFrame(()=>{
+    frame=0
+    render(canvas.getContext("2d"),board,scale*dpr,ox*dpr,oy*dpr,current)
+    $("undo").disabled=board.pos===0
+    $("redo").disabled=board.pos===board.items.length
+    $("clear").disabled=board.pos===0||board.items[board.pos-1]?.kind==="clear"
+  })
+}
+function layout(){
+  const w=stage.clientWidth,h=stage.clientHeight
+  dpr=Math.min(devicePixelRatio,2.5)
+  if(canvas.width!==Math.round(w*dpr))canvas.width=Math.round(w*dpr)
+  if(canvas.height!==Math.round(h*dpr))canvas.height=Math.round(h*dpr)
+  scale=Math.max(.01,Math.min((w-16)/W,(h-16)/H))*board.z
+  const bound=(v,s)=>Math.max(-s/2,Math.min(s/2,v))
+  board.dx=bound(board.dx,W*scale)
+  board.dy=bound(board.dy,H*scale)
+  ox=(w-W*scale)/2+board.dx
+  oy=(h-H*scale)/2+board.dy
+  Object.assign(paper.style,{left:ox+"px",top:oy+"px",width:W*scale+"px",height:H*scale+"px"})
+  $("zoom").textContent=Math.round(board.z*100)+"%"
+  draw()
+}
+function zoom(f,x=stage.clientWidth/2,y=stage.clientHeight/2){
+  const next=Math.min(14,Math.max(.7,board.z*f))
+  board.dx+=(x-ox-W*scale/2)*(1-next/board.z)
+  board.dy+=(y-oy-H*scale/2)*(1-next/board.z)
+  board.z=next
+  layout()
+}
+function commit(item){
+  board.items.splice(board.pos)
+  board.items.push(item)
+  board.pos++
+  draw()
+}
+function finishText(ok=true){
+  if(!pending)return
+  const text=pending
+  pending=null
+  if(ok&&entry.value.trim())commit({...text,value:entry.value.trim()})
+  entry.hidden=true
+  entry.value=""
+}
+function cancel(){
+  drag=current=pinch=null
+  touches.clear()
+  draw()
+}
+function change(id){
+  finishText();cancel()
+  board=boards[id]
+  paper.src=board.image.src
+  for(const b of all("[data-school]"))b.setAttribute("aria-pressed",b.dataset.school===id)
+  layout()
+}
+for(const b of all("[data-school]"))b.onclick=()=>change(b.dataset.school)
+function cursor(){
+  canvas.style.cursor=drag?"grabbing":space||tool==="pan"?"grab":tool==="text"?"text":"crosshair"
+}
+function select(kind){
+  finishText();cancel();tool=kind
+  for(const b of all("[data-tool]"))b.setAttribute("aria-pressed",b.dataset.tool===tool)
+  cursor()
+}
+for(const b of all("[data-tool]"))b.onclick=()=>select(b.dataset.tool)
+function color(value){
+  ink=value
+  for(const b of all("[data-color]"))b.setAttribute("aria-pressed",b.dataset.color===value)
+  if(tool==="erase"||tool==="pan")select("pen")
+}
+for(const b of all("[data-color]")){
+  b.style.setProperty("--swatch",b.dataset.color)
+  b.onclick=()=>color(b.dataset.color)
+}
+function moveHistory(delta){
+  finishText();cancel()
+  board.pos=Math.max(0,Math.min(board.items.length,board.pos+delta))
+  draw()
+}
+$("undo").onclick=()=>moveHistory(-1)
+$("redo").onclick=()=>moveHistory(1)
+$("clear").onclick=()=>{finishText();cancel();commit({kind:"clear"})}
+$("fit").onclick=$("zoom").onclick=()=>{board.dx=board.dy=0;board.z=1;layout()}
+$("plus").onclick=()=>zoom(1.3)
+$("minus").onclick=()=>zoom(1/1.3)
+const pos=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+const point=([x,y])=>[(x-ox)/scale,(y-oy)/scale]
+function gesture(){
+  const [[x,y],[u,v]]=touches.values()
+  return {x:(x+u)/2,y:(y+v)/2,d:Math.max(1,Math.hypot(x-u,y-v))}
+}
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.addEventListener("wheel",e=>{
+  e.preventDefault();finishText()
+  zoom(Math.exp(-Math.sign(e.deltaY)*.16),...pos(e))
+},{passive:false})
+canvas.onpointerdown=e=>{
+  e.preventDefault()
+  finishText()
+  canvas.setPointerCapture(e.pointerId)
+  const p=pos(e)
+  touches.set(e.pointerId,p)
+  if(touches.size>1){current=drag=null;pinch=gesture();draw();return}
+  const [x,y]=point(p)
+  if(space||tool==="pan"||e.button!==0||x<0||x>W||y<0||y>H){drag=p;cursor();return}
+  const width=Number($("size").value)
+  const item={kind:tool,width:tool==="erase"?width*5:width,color:ink,points:[[x,y]]}
+  if(tool==="text"){
+    pending=item
+    entry.hidden=false
+    entry.style.left=Math.max(0,Math.min(stage.clientWidth-entry.offsetWidth,p[0]))+"px"
+    entry.style.top=Math.max(0,Math.min(stage.clientHeight-entry.offsetHeight,p[1]-18))+"px"
+    entry.focus()
+    return
+  }
+  current=item;draw()
+}
+canvas.onpointermove=e=>{
+  if(!touches.has(e.pointerId))return
+  const p=pos(e)
+  touches.set(e.pointerId,p)
+  if(pinch){
+    if(touches.size<2)return
+    const next=gesture()
+    board.dx+=next.x-pinch.x;board.dy+=next.y-pinch.y
+    zoom(next.d/pinch.d,pinch.x,pinch.y)
+    pinch=next;return
+  }
+  if(drag){board.dx+=p[0]-drag[0];board.dy+=p[1]-drag[1];drag=p;layout();return}
+  if(!current)return
+  const pts=current.points
+  let [x,y]=point(p)
+  if(tool==="line"||tool==="rect"){
+    const [a,b]=pts[0],dx=x-a,dy=y-b
+    if(e.shiftKey){
+      if(tool==="line"){
+        if(Math.abs(dx)>Math.abs(dy))y=b;else x=a
+      }else{
+        const side=Math.max(Math.abs(dx),Math.abs(dy))
+        x=a+side*(Math.sign(dx)||1);y=b+side*(Math.sign(dy)||1)
+      }
+    }
+    pts[1]=[x,y]
+  }else{
+    const last=pts[pts.length-1]
+    if(Math.hypot(x-last[0],y-last[1])*scale>.24)pts.push([x,y])
+  }
+  draw()
+}
+canvas.onpointerup=e=>{
+  if(!touches.has(e.pointerId))return
+  if(current)canvas.onpointermove(e)
+  touches.delete(e.pointerId)
+  if(!touches.size)pinch=null
+  if(current&&(!["line","rect"].includes(tool)||current.points.length>1))commit(current)
+  current=drag=null;cursor();draw()
+}
+canvas.onpointercancel=()=>{cancel();cursor()}
+entry.onblur=()=>finishText()
+entry.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();finishText(e.key==="Enter")}
+}
+window.addEventListener("keydown",e=>{
+  if(e.target===entry||e.isComposing)return
+  const key=e.key.toLowerCase()
+  if(e.ctrlKey||e.metaKey){
+    if(key==="z"||key==="y"){e.preventDefault();moveHistory(key==="y"||e.shiftKey?1:-1)}
+    return
+  }
+  if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();space=true;cursor()}
+  if(key==="escape"){cancel();cursor()}
+  const kind={p:"pen",r:"rect",l:"line",e:"erase",t:"text",h:"pan"}[key]
+  if(kind)select(kind)
+})
+window.addEventListener("keyup",e=>{if(e.code==="Space"){space=false;cursor()}})
+window.addEventListener("blur",()=>{space=false;cursor()})
+$("save").onclick=async()=>{
+  finishText()
+  const b=board,button=$("save")
+  button.disabled=true
+  try {
+    await b.image.decode()
+    const png=document.createElement("canvas")
+    png.width=W*3;png.height=H*3
+    const ctx=png.getContext("2d")
+    render(ctx,b,3)
+    ctx.globalCompositeOperation="destination-over"
+    ctx.drawImage(b.image,0,0,png.width,png.height)
+    ctx.fillStyle="white";ctx.fillRect(0,0,png.width,png.height)
+    const blob=await new Promise(done=>png.toBlob(done,"image/png"))
+    if(!blob)throw new Error("PNG")
+    const a=document.createElement("a")
+    a.href=URL.createObjectURL(blob)
+    a.download=(b.id==="Boya"?"博雅":"诚意")+"书院-首层修改.png"
+    document.body.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }catch(error){console.error(error);alert("导出失败，请确认原图能在浏览器中显示并重试。")}
+  finally{button.disabled=false}
+}
+new ResizeObserver(layout).observe(stage)
+change(location.hash.toLowerCase()==="#chengyi"?"Chengyi":"Boya")
+select(tool);color(ink)
+</script>
+</html>

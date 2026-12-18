@@ -1,0 +1,36 @@
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/Recordings/
+/.vs/
+/.idea/
+/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+*.pdb
+*.log
+*.tmp
+*.blend[0-9]*
+.DS_Store
+Thumbs.db
+__pycache__/
+# Original photos and maps stay local
+/References/
+/information/
+# Local comparison boards and exports with video frames
+/Preview/Hongyi/ref_*.jpg
+/Preview/Hongyi/film.jpg
+/Preview/Hongyi/弘毅楼.html
+node_modules/

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>弘毅楼 · 北翼二层校对图</title>
+<style>
+*{box-sizing:border-box}
+body{width:1600px;height:1200px;margin:0 auto;padding:0 48px;color:#173439;background:#f7f6f0;font:19px/1.45 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,figcaption,.numbers,footer,.legend{display:flex;align-items:center;gap:18px}
+header{height:104px;border-bottom:2px solid #1a3939}
+h1{font:700 51px/1.2 SimSun,serif;letter-spacing:5px;margin:0}
+header>span{font-size:25px;padding-left:24px;border-left:1px solid #b5c5c1;letter-spacing:3px}
+.legend{margin-left:auto;font-size:17px}
+.legend span:before{height:14px;width:14px;display:inline-block;background:var(--c);content:"";margin-right:7px;border-radius:3px}
+.plan{margin:18px 0 0;height:480px;position:relative;overflow:hidden;background:#ebeae8}
+.plan img{position:absolute;top:-145px;width:100%}
+svg{position:relative;display:block}
+svg text{text-anchor:middle;fill:#143738;font:600 19px "Microsoft YaHei",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+svg .fine{font-weight:400;font-size:17px}
+svg .colored{font-weight:700;fill:#fff;stroke:none}
+.numbers{height:82px;gap:0;justify-content:space-between;border-bottom:1px solid #adbbb5}
+.numbers b{margin-left:12px;font-size:24px;color:#0d625c}
+.numbers span{flex:auto;text-align:center;border-right:1px solid #becbc7}
+.numbers span:last-child{border-right:0}
+section{display:grid;grid-template-columns:1.06fr 1fr 1fr;gap:18px;margin:18px 0}
+figure{margin:0}
+figure img{width:100%;height:294px;object-fit:cover;display:block}
+figcaption{font-size:19px;font-weight:600;height:48px;gap:11px}
+figcaption b{color:#09756b;font:600 18px Consolas,monospace}
+footer{border-top:1px solid #becbc7;padding:15px 0;font-size:17px;color:#4a6264;line-height:1.8;justify-content:space-between}
+footer strong{color:#173b3f}
+</style>
+<header><h1>弘毅楼</h1><span>北翼二层</span>
+<div class="legend">
+<span style="--c:#c8493e">教室</span><span style="--c:#d99b16">临院走廊</span><span style="--c:#357bbb">敞开平台</span><span style="--c:#128359">折返楼梯</span></div></header>
+<div class="plan">
+<img src="../../Preview/Hongyi/northPlan.jpg" alt="北翼上北下南俯视">
+<svg viewBox="0 0 1504 480" xmlns="http://www.w3.org/2000/svg" id="diagram">
+<defs><marker id="up" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 L12 6 0 12 Z" fill="#016b46"/></marker></defs>
+<g id="notes"></g>
+<text x="752" y="45" style="font-size:23px">北侧 · 图书馆方向</text>
+<text x="752" y="78" class="fine">教室居中相连　两端平台接连廊</text>
+<text x="752" y="443" style="font-size:23px">中　庭</text>
+<g transform="translate(1445,28)"><path d="M0,6 12,43 0,36 -12,43Z" fill="#174347"/><text y="68" style="font-family:Arial">N</text></g>
+</svg>
+</div>
+<div class="numbers"><span>北翼总宽<b>72.30 m</b></span><span>教室开间<b>9.92 m</b></span><span>教室进深<b>11.05 m</b></span><span>走廊宽<b>3.60 m</b></span><span>每侧平台面宽<b>16.31 m</b></span></div>
+<section>
+<figure><img src="../../Preview/Hongyi/northOblique.jpg"><figcaption><b>54</b>四间教室均朝中庭开门</figcaption></figure>
+<figure><img src="../../Preview/Hongyi/northGallery.jpg"><figcaption><b>55</b>沿北廊向西看，左侧是中庭</figcaption></figure>
+<figure><img src="../../Preview/Hongyi/northCorner.jpg"><figcaption><b>67</b>西北角连廊位于楼梯外侧</figcaption></figure>
+</section>
+<footer><div><strong>比例依据</strong>　以原模型总宽换算标注图，参考航拍开间和 D16、D19 的栏杆及门窗位置。<br>图中尺寸均为模型估值。平台面宽包含楼梯，只有梯井开洞，北侧以实墙收边。</div>
+<div><strong>上楼方向</strong>　先北后南<br>绿色圆点为一楼起步位置，箭头指向二楼出口。</div></footer>
+<script>
+const s=1504/82, x=u=>752+s*u, y=z=>325+(110-z)*s
+const g=document.querySelector("#notes")
+function shape(tag,attrs,value){
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag)
+ for(const [key,val] of Object.entries(attrs))e.setAttribute(key,val)
+ if(value)e.textContent=value
+ g.append(e)
+}
+function zone(a,b,south,north,accent){
+ shape("rect",{x:x(Math.min(a,b)),y:y(north),width:s*Math.abs(a-b),height:s*(north-south),fill:accent,'fill-opacity':.17,stroke:accent,'stroke-width':2})
+}
+function label(u,z,t,color){
+ const left=x(u),top=y(z), w=t.length*20+26
+ shape('rect',{x:left-w/2,y:top-17,width:w,height:34,rx:5,fill:color,'fill-opacity':.92})
+ shape('text',{x:left,y:top+6,class:'colored'},t)
+}
+for(const d of [-1,1]){
+ zone(d*19.84,d*36.15,106.5,121.15,'#357bbb')
+ zone(d*30.25,d*34.85,121.15,125.95,'#357bbb')
+ zone(d*22.05,d*27.75,113.25,120.90,'#128359')
+ zone(d*21.75,d*24.95,100,106.5,'#d99b16')
+ for(let i=0;i<2;i++){
+   zone(d*i*9.92,d*(i+1)*9.92,110.1,121.15,'#c8493e')
+   label(d*(i+.5)*9.92,115.62,'教室','#ae4035')
+ }
+ const path='M'+x(d*23.395)+' '+y(113.7)+'V'+y(120)+'H'+x(d*26.405)+'V'+y(113.75)
+ shape('path',{d:path,fill:'none',stroke:'#fff','stroke-width':8,'stroke-linejoin':'round'})
+ shape('path',{d:path,fill:'none',stroke:'#016b46','stroke-width':4,'stroke-linejoin':'round','marker-end':'url(#up)'})
+ shape('circle',{cx:x(d*23.395),cy:y(113.7),r:6,fill:'#016b46',stroke:'#fff','stroke-width':2})
+ label(d*31.8,114.9,'平台','#23629a')
+ shape('text',{x:x(d*32.55),y:27},(d>0?'东北':'西北')+'连廊')
+}
+zone(-24.95,24.95,106.5,110.1,'#d99b16')
+shape('text',{x:752,y:y(108.3)+6},'门 前 走 廊')
+</script></html>

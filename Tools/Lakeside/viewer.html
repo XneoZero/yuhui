@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>双苑与育心湖 · 玉林市育辉高级中学</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#243c39;--jade:#1b564e;--line:#cbd4cd;--lift:0 4px 24px #263c3210}
+body{margin:0;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;background:radial-gradient(ellipse at 51% 46%,#fffefa,#eef1ec 85%)}
+header,footer,nav,button,a,h1,aside,summary,.stack,details div{display:flex;align-items:center}
+button,a,summary{justify-content:center;gap:8px;cursor:pointer;white-space:nowrap;font:inherit;text-decoration:none;color:inherit;background:none;border:none;padding:0 14px;min-height:40px;border-radius:10px;user-select:none;-webkit-tap-highlight-color:transparent}
+button:hover,a:hover,summary:hover{background:#e4eee8}
+button[aria-pressed=true]{background:var(--jade);color:white}
+:focus-visible{outline:3px solid #b85e28;outline-offset:2px}
+svg{flex:none;width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+header{padding:clamp(16px,3.5vh,36px) 3vw 10px;gap:12px;z-index:3}
+h1{gap:13px;margin:0;letter-spacing:.06em;font-size:23px;font-weight:650}
+h1 svg{width:41px;color:var(--jade)}
+header>span{font-size:13px;color:#62746e;letter-spacing:.06em;margin-left:5px;padding-left:17px;border-left:1px solid var(--line)}
+details{margin-left:auto;position:relative}
+summary,a{border:1px solid var(--line);background:#ffffffab;font-size:13px;font-weight:550}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg:last-child{transform:rotate(180deg)}
+details div{position:absolute;right:0;top:calc(100% + 7px);padding:6px;min-width:100%;flex-direction:column;align-items:stretch;gap:2px}
+details button{justify-content:start;gap:14px;font-size:13px}
+details button:after{content:"";margin-left:auto;width:11px}
+details button[aria-pressed=true]:after{content:"✓"}
+main{position:relative;min-height:0;overflow:hidden}
+main.closeup{background:linear-gradient(#b6d5e6,#f3f5f0 60%,#e6e9e3)}
+canvas,#hero,#paths{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+canvas{touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+main.walking canvas{cursor:default}
+.stack,nav,details div{border-radius:15px;border:1px solid #d2dcd4;background:#fffffff5;box-shadow:var(--lift)}
+.stack{position:absolute;right:1.8vw;bottom:4%;flex-direction:column;padding:4px;gap:1px}
+.stack button,aside button{min-height:36px;width:36px;padding:0}
+.stack button:first-child{font:bold 10px Arial;gap:3px;flex-direction:column;height:46px}
+.stack svg{width:18px}
+#north svg{fill:var(--jade);stroke:var(--jade);stroke-width:1}
+.stack i{width:21px;border-bottom:1px solid var(--line);margin:3px}
+aside{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#203a35f5;color:white;padding:3px 4px 3px 15px;gap:8px;border-radius:12px;box-shadow:var(--lift);width:max-content;max-width:94%;font-size:13px;z-index:1}
+aside button{flex:none}
+aside button:hover{background:#ffffff25}
+aside button:not(:has(svg)){width:auto;padding:0 12px;background:#ffffff23}
+#paths{pointer-events:none}
+#paths svg{width:100%;height:100%;stroke-linecap:round;stroke-linejoin:round}
+#paths button,#paths span{position:absolute;transform:translate(-50%,-50%);background:#314744;color:white;font-weight:550;border-radius:10px;white-space:nowrap;border:2px solid white;box-shadow:0 2px 8px #23393336}
+#paths span{padding:6px 14px}
+#paths button{pointer-events:auto;padding:0 11px;gap:5px}
+#paths button:hover{filter:brightness(1.2)}
+#paths button svg{width:14px;height:14px;fill:currentColor;stroke:none}
+footer{flex-direction:column;gap:12px;padding:10px 10px max(env(safe-area-inset-bottom),clamp(12px,2.7vh,32px))}
+nav{gap:3px;padding:6px}
+nav button{padding:0 clamp(12px,1.65vw,25px);letter-spacing:.03em}
+nav i{height:19px;border-right:1px solid var(--line);margin:0 4px}
+p{margin:0;font-size:13px;color:#526561;text-align:center;letter-spacing:.04em}
+@media(max-width:800px){
+ header>span{display:none}
+ header{padding:13px 14px 9px;gap:8px}
+ h1{font-size:19px;gap:8px}
+ h1 svg{width:33px}
+ summary,a{padding:0 10px;gap:5px}
+ nav{gap:1px;padding:4px}
+ nav button{font-size:13px;padding:0 10px}
+ p{font-size:12px}
+ .stack{bottom:2%;padding:2px}
+ .stack button{min-height:33px;width:33px}
+}
+@media(max-width:610px){
+ header{gap:5px;padding-inline:10px}
+ h1{font-size:17px;letter-spacing:0}
+ h1 svg{width:27px}
+ a span,summary svg:first-child{display:none}
+ summary,a{min-height:35px;padding:0 8px}
+ nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ nav i{display:none}
+ nav button{padding:0 2px;min-height:37px;gap:5px}
+ footer{gap:8px}
+ #paths button,#paths span{font-size:11px;padding:0 5px;min-height:32px;line-height:28px;gap:2px}
+ #paths button svg{width:10px}
+ .stack{flex-direction:row;right:50%;transform:translateX(50%)}
+ .stack i{width:1px;height:18px;background:var(--line)}
+ .stack button:first-child{height:35px;flex-direction:row;gap:0}
+ .stack button:first-child svg{width:15px}
+}
+@media(max-height:540px){
+ header{padding:6px 2vw}
+ h1{font-size:17px}
+ h1 svg{width:28px}
+ nav{display:flex;padding:3px}
+ nav button,summary,a,details button{min-height:32px;font-size:12px;gap:4px;padding-inline:7px}
+ nav button{flex:1}
+ footer{padding-block:5px;gap:4px}
+ .stack{bottom:5px}
+ .stack button{min-height:28px;width:28px}
+ .stack button:first-child{height:36px}
+}
+</style>
+<header>
+  <h1>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 11 21 5l21 6-8 1m-24 0-8-1M7 12v12m6-13v11m18-11v11m6-10v12M19 12v8m6-8v8M2 32q20-20 40 0M4 36q18-19 36 0M4 38q4 2 9 0t9 0 9 0 9 0"/></svg>
+    双苑与育心湖
+  </h1>
+  <span>玉林市育辉高级中学</span>
+  <details hidden>
+    <summary title="选择完整组合或独立单体">
+      <svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+      <span>单独查看</span><svg viewBox="0 0 24 24" style="width:14px"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div>
+      <button data-view="all">全部模型</button>
+      <button data-view="huilan">蕙兰雅苑</button>
+      <button data-view="hall">共用玻璃厅</button>
+      <button data-view="jinsong">劲松雅苑</button>
+      <button data-view="yuxin">育心湖</button>
+    </div>
+  </details>
+  <a hidden download="Lakeside.glb" aria-label="下载完整 GLB" title="下载完整 GLB">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    <span>下载 GLB</span>
+  </a>
+</header>
+<main>
+  <canvas aria-label="蕙兰雅苑、劲松雅苑与育心湖三维模型"></canvas>
+  <img id="hero" alt="双苑与育心湖鸟瞰" hidden data-image="__HERO__">
+  <div id="paths" hidden>
+    <svg aria-hidden="true"></svg>
+    <span>共用玻璃厅</span>
+    <button data-walk="-1" title="从玻璃厅走到蕙兰雅苑"><svg viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z"/></svg>蕙兰雅苑</button>
+    <button data-walk="1" title="从玻璃厅走到劲松雅苑"><svg viewBox="0 0 16 16"><path d="M3 1 15 8 3 15Z"/></svg>劲松雅苑</button>
+  </div>
+  <aside hidden><span aria-live="polite"></span>
+    <button id="pause" hidden>暂停</button>
+    <button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </aside>
+  <div class="stack" hidden>
+    <button id="north" title="北向朝上" aria-label="北向朝上">N<svg viewBox="0 0 20 20"><path d="M10 1 17 18 10 14 3 18Z"/></svg></button>
+    <i></i>
+    <button id="plus" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+    <button id="minus" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+    <i></i>
+    <button id="reset" title="恢复当前视角" aria-label="恢复当前视角"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1.8 8"/></svg></button>
+    <button id="full" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+</main>
+<footer>
+  <nav aria-label="查看视角" hidden>
+    <button data-view="all">全景</button>
+    <button data-view="lake">湖畔</button>
+    <button data-view="door">玻璃厅</button>
+    <i></i>
+    <button data-view="plan"><svg viewBox="0 0 24 24"><path d="M12 21v-7Q12 7 5 7H2m0 0 4-4M2 7l4 4m6 3q0-7 7-7h3m0 0-4-4m4 4-4 4"/></svg>首层分流</button>
+    <i></i>
+    <button data-view="west">蕙兰中庭</button>
+    <button data-view="east">劲松中庭</button>
+  </nav>
+  <p role="status">正在载入三维模型…</p>
+</footer>
+<script id="model" type="application/octet-stream">__GLB__</script>
+<script>__APP__</script>
+</html>
