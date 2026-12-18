@@ -1,0 +1,70 @@
+name: Publish private yuhui package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.3.1)'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  nuget:
+    if: github.repository == 'XneoZero/yuhui' && github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - name: Verify the release package and desktop downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          package="yuhui.${TAG#v}.nupkg"
+          gh release view "$TAG" --json isDraft,assets > release.json
+          gh release download "$TAG" --pattern "$package"
+          python3 - <<'PY'
+          import hashlib, json, os, zipfile
+          from xml.etree import ElementTree as ET
+          version = os.environ["TAG"][1:]
+          release = json.load(open("release.json"))
+          assert not release["isDraft"]
+          hashes = {a["name"]: a["digest"] for a in release["assets"]}
+          name = f"yuhui.{version}.nupkg"
+          def check(filename, stream):
+              h = hashlib.sha256()
+              with stream:
+                  for chunk in iter(lambda: stream.read(1 << 20), b""):
+                      h.update(chunk)
+              if hashes[filename] != "sha256:" + h.hexdigest():
+                  raise ValueError(f"SHA256 mismatch: {filename}")
+          check(name, open(name, "rb"))
+          with zipfile.ZipFile(name) as pkg:
+              meta = ET.fromstring(pkg.read("yuhui.nuspec")).find("{*}metadata")
+              assert meta.findtext("{*}id") == "yuhui"
+              assert meta.findtext("{*}version") == version
+              assert meta.find("{*}repository").get("url") == "https://github.com/XneoZero/yuhui"
+              for f in ("SHA256SUMS.txt", f"yuhui-{version}-Windows-x64.zip", f"yuhui-{version}-macOS-Universal.zip"):
+                  check(f, pkg.open("tools/" + f))
+          PY
+      - name: Publish to GitHub Packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet nuget push "yuhui.${TAG#v}.nupkg" \
+            --source "https://nuget.pkg.github.com/XneoZero/index.json" \
+            --api-key "$GH_TOKEN" --skip-duplicate
+          gh api /users/XneoZero/packages/nuget/yuhui \
+            --jq '{name,visibility,repo:.repository.full_name}' > package.json
+          jq -e '.visibility == "private" and .repo == "XneoZero/yuhui"' package.json
+          gh api /users/XneoZero/packages/nuget/yuhui/versions \
+            | jq -e --arg v "${TAG#v}" 'any(.[]; .name == $v)'
